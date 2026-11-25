@@ -10,14 +10,14 @@ import FacilitiesPreview from "@/components/home/FacilitiesPreview";
 import GovtLinks from "@/components/home/GovtLinks";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
-import { Award, Trophy, Star, ChevronRight, CheckCircle2 } from "lucide-react";
+import { Trophy, ChevronRight, CheckCircle2, ArrowRight } from "lucide-react";
 
 export default function Home() {
   const { t, isBangla } = useLanguage();
 
   return (
     <div>
-      {/* 1. Hero Banner Slider */}
+      {/* 1. Hero Slider */}
       <HeroSlider />
 
       {/* 2. Quick Access Tiles */}
@@ -29,52 +29,52 @@ export default function Home() {
       {/* 4. Notice Board Preview */}
       <NoticeSection />
 
-      {/* 5. School at a Glance Counter */}
+      {/* 5. School at a Glance Metric Counters */}
       <SchoolAtAGlance />
 
-      {/* 6. Why Study Here */}
-      <section className="py-20 bg-white dark:bg-slate-950/60">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="bg-gradient-to-br from-emerald-950 via-[#0a2e1c] to-slate-950 rounded-3xl p-8 sm:p-12 text-white relative overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.12)]">
-            {/* Decorative orbs */}
-            <div className="absolute right-0 top-0 w-80 h-80 bg-amber-500/[0.06] rounded-full blur-[80px] pointer-events-none" />
-            <div className="absolute left-0 bottom-0 w-60 h-60 bg-emerald-500/[0.06] rounded-full blur-[60px] pointer-events-none" />
+      {/* 6. Why Study Here (Modern Midnight Blue Section) */}
+      <section className="py-24 bg-[#faf9f6] dark:bg-[#09090b]">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-8">
+          <div className="bg-[#0f172a] rounded-3xl p-8 sm:p-14 text-white shadow-2xl relative overflow-hidden border border-slate-800">
+            {/* Subtle Cyan Glow */}
+            <div className="absolute right-0 top-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-[100px] pointer-events-none" />
+            <div className="absolute left-0 bottom-0 w-96 h-96 bg-blue-600/10 rounded-full blur-[100px] pointer-events-none" />
 
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
               <div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-amber-300/90 bg-amber-400/[0.08] border border-amber-400/20 px-4 py-1.5 rounded-full mb-5">
-                  <Trophy className="w-3.5 h-3.5 text-amber-400/80" />
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-cyan-300 bg-cyan-500/10 border border-cyan-400/20 px-3 py-1 rounded-full mb-4">
+                  <Trophy className="w-3.5 h-3.5 text-cyan-400" />
                   <span>{isBangla ? "কেন কেওয়াটখালী উচ্চ বিদ্যালয়?" : "Why Choose Us"}</span>
                 </span>
-                <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold font-bangla leading-tight mb-5 text-white">
+                <h2 className="text-2xl sm:text-4xl md:text-5xl font-black font-bangla leading-tight mb-4 text-white">
                   {isBangla
                     ? "সৃজনশীল শিক্ষা ও শৃঙ্খলাবদ্ধ ব্যক্তিত্বের অনন্য মেলবন্ধন"
                     : "Inspiring Leadership, Moral Integrity & Academic Eminence"}
                 </h2>
-                <p className="text-emerald-200/60 text-sm sm:text-base leading-relaxed mb-8">
+                <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-8 font-light">
                   {isBangla
                     ? "আমরা শুধু পাঠ্যপুস্তকীয় জ্ঞানে সীমাবদ্ধ নই; শিক্ষার্থীদের আধুনিক বিজ্ঞানমনস্কতা, রোবটিক্স, খেলাধুলা ও মানবিক মূল্যবোধে বলীয়ান করে তুলতে নিরলসভাবে কাজ করে যাচ্ছি।"
                     : "Beyond textbooks, we cultivate critical thinking, scientific curiosity, debate proficiency, and character building to prepare the leaders of tomorrow."}
                 </p>
 
-                <div className="flex flex-wrap gap-3">
+                <div className="flex flex-wrap gap-4">
                   <Link
                     href="/about"
-                    className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold px-6 py-3 rounded-xl text-sm transition-all duration-300 shadow-lg shadow-amber-500/15 hover:shadow-amber-500/30 hover:-translate-y-px"
+                    className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold px-6 py-3.5 rounded-xl text-sm transition-all shadow-lg shadow-blue-600/25 hover:scale-105"
                   >
                     <span>{isBangla ? "আমাদের ইতিহাস ও লক্ষ্য" : "Our Heritage & Mission"}</span>
-                    <ChevronRight className="w-4 h-4" />
+                    <ArrowRight className="w-4 h-4" />
                   </Link>
                   <Link
                     href="/admission"
-                    className="inline-flex items-center gap-2 bg-white/[0.06] hover:bg-white/[0.12] text-white font-semibold px-6 py-3 rounded-xl text-sm border border-white/[0.1] hover:border-white/[0.2] backdrop-blur-sm transition-all duration-300"
+                    className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-3.5 rounded-xl text-sm border border-white/20 backdrop-blur-sm transition-all"
                   >
                     <span>{isBangla ? "ভর্তি তথ্য নির্দেশিকা" : "Admission Guide"}</span>
                   </Link>
                 </div>
               </div>
 
-              {/* Feature Cards */}
+              {/* Checklist Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {[
                   {
@@ -104,13 +104,13 @@ export default function Home() {
                 ].map((item, i) => (
                   <div
                     key={i}
-                    className="bg-white/[0.04] hover:bg-white/[0.08] backdrop-blur-md p-5 rounded-2xl border border-white/[0.06] hover:border-white/[0.12] transition-all duration-300"
+                    className="bg-white/5 hover:bg-white/10 backdrop-blur-md p-5 rounded-2xl border border-white/10 transition-colors"
                   >
-                    <CheckCircle2 className="w-5 h-5 text-amber-400/80 mb-3" />
+                    <CheckCircle2 className="w-5 h-5 text-cyan-400 mb-2.5" />
                     <h4 className="font-bold text-sm text-white font-bangla">
                       {isBangla ? item.title_bn : item.title_en}
                     </h4>
-                    <p className="text-xs text-emerald-200/50 mt-1.5">
+                    <p className="text-xs text-slate-300 mt-1 font-light">
                       {isBangla ? item.desc_bn : item.desc_en}
                     </p>
                   </div>
@@ -124,7 +124,7 @@ export default function Home() {
       {/* 7. Facilities Preview */}
       <FacilitiesPreview />
 
-      {/* 8. Government Links */}
+      {/* 8. Official Government Links */}
       <GovtLinks />
     </div>
   );

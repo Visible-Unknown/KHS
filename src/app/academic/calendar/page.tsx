@@ -10,16 +10,16 @@ export default function CalendarPage() {
 
   return (
     <div className="bg-slate-50 dark:bg-slate-900 min-h-screen pb-20">
-      <div className="bg-gradient-to-r from-emerald-950 via-emerald-900 to-slate-950 text-white py-14 px-4">
+      <div className="bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 text-white py-14 px-4">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="max-w-3xl">
-            <span className="text-amber-400 text-xs font-bold uppercase tracking-widest bg-amber-400/10 border border-amber-400/30 px-3 py-1 rounded-full">
+            <span className="text-cyan-400 text-xs font-bold uppercase tracking-widest bg-blue-500/10 border border-cyan-400/30 px-3 py-1 rounded-full">
               {isBangla ? "একাডেমিক দিনপঞ্জি" : "Academic Calendar"}
             </span>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mt-3 font-bangla tracking-tight">
               {isBangla ? "শিক্ষাবর্ষ ২০২৬ এর ক্যালেন্ডার ও ছুটির তালিকা" : "Academic Calendar & Holiday Schedule 2026"}
             </h1>
-            <p className="text-emerald-200/90 text-sm sm:text-base mt-2">
+            <p className="text-blue-200/90 text-sm sm:text-base mt-2">
               {isBangla
                 ? "পরীক্ষা, সরকারি ছুটি ও বিদ্যালয়ের বিশেষ অনুষ্ঠানসমূহের বাৎসরিক তালিকা"
                 : "Comprehensive timeline of term exams, national holidays and campus events"}
@@ -41,8 +41,8 @@ export default function CalendarPage() {
                     evt.type === "holiday"
                       ? "bg-rose-100 text-rose-800"
                       : evt.type === "exam"
-                      ? "bg-amber-100 text-amber-800"
-                      : "bg-emerald-100 text-emerald-800"
+                      ? "bg-blue-100 text-cyan-800"
+                      : "bg-blue-100 text-blue-800"
                   }`}
                 >
                   <Calendar className="w-5 h-5" />
@@ -59,8 +59,8 @@ export default function CalendarPage() {
                       evt.type === "holiday"
                         ? "bg-rose-50 text-rose-700 border border-rose-200"
                         : evt.type === "exam"
-                        ? "bg-amber-50 text-amber-700 border border-amber-200"
-                        : "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                        ? "bg-blue-50 text-cyan-700 border border-cyan-200"
+                        : "bg-blue-50 text-blue-700 border border-blue-200"
                     }`}
                   >
                     {evt.type}

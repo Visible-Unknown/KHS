@@ -101,14 +101,14 @@ export default function AdminPortal() {
       <div className="bg-slate-950 text-white border-b border-slate-800 py-6 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold">
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div>
               <h1 className="font-extrabold text-lg text-white font-bangla">
                 কেওয়াটখালী উচ্চ বিদ্যালয় • সেন্ট্রাল অ্যাডমিন কন্ট্রোল প্যানেল (CMS)
               </h1>
-              <p className="text-xs text-emerald-400">
+              <p className="text-xs text-cyan-400">
                 Logged in as: Super Administrator (IT Desk) • Role: Super Admin
               </p>
             </div>
@@ -146,7 +146,7 @@ export default function AdminPortal() {
                 onClick={() => setActiveTab(tb.id as any)}
                 className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-2 ${
                   activeTab === tb.id
-                    ? "bg-emerald-800 text-white shadow"
+                    ? "bg-blue-800 text-white shadow"
                     : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
                 }`}
               >
@@ -164,13 +164,13 @@ export default function AdminPortal() {
               <div className="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm">
                 <span className="text-xs text-slate-500 font-bold block">মোট শিক্ষার্থী (Active)</span>
                 <span className="text-3xl font-black text-slate-900 dark:text-white font-bangla">১,৪৮০ জন</span>
-                <span className="text-[11px] text-emerald-600 font-bold block mt-1">৬ষ্ঠ থেকে ১০ম শ্রেণি</span>
+                <span className="text-[11px] text-blue-600 font-bold block mt-1">৬ষ্ঠ থেকে ১০ম শ্রেণি</span>
               </div>
 
               <div className="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm">
                 <span className="text-xs text-slate-500 font-bold block">অনলাইন ভর্তি আবেদন ২০২৬</span>
-                <span className="text-3xl font-black text-amber-600 font-bangla">{applications.length} টি</span>
-                <span className="text-[11px] text-amber-600 font-bold block mt-1">Shortlisted / Approved</span>
+                <span className="text-3xl font-black text-cyan-600 font-bangla">{applications.length} টি</span>
+                <span className="text-[11px] text-cyan-600 font-bold block mt-1">Shortlisted / Approved</span>
               </div>
 
               <div className="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm">
@@ -187,16 +187,16 @@ export default function AdminPortal() {
             </div>
 
             {/* Quick Actions Guide */}
-            <div className="bg-gradient-to-br from-emerald-900 to-slate-900 text-white p-8 rounded-3xl shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="bg-gradient-to-br from-slate-900 to-slate-900 text-white p-8 rounded-3xl shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
               <div>
                 <h3 className="text-xl font-black font-bangla">সিস্টেম কনফিগারেশন ও ক্লাউড স্টোরেজ প্রস্তুত</h3>
-                <p className="text-xs sm:text-sm text-emerald-200/80 mt-1">
+                <p className="text-xs sm:text-sm text-blue-200/80 mt-1">
                   Cloudinary ইমেজ ও পিডিএফ স্টোরেজ, Neon PostgreSQL ডাটাবেজ ইন্টিগ্রেশন এবং RBAC সিকিউরিটি একটিভ।
                 </p>
               </div>
               <button
                 onClick={() => setActiveTab("admissions")}
-                className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-xs whitespace-nowrap shadow"
+                className="bg-blue-600 hover:bg-cyan-600 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-xs whitespace-nowrap shadow"
               >
                 ভর্তি আবেদন পর্যালোচনা →
               </button>
@@ -219,7 +219,7 @@ export default function AdminPortal() {
 
               <button
                 onClick={() => window.print()}
-                className="bg-emerald-800 text-white font-bold text-xs px-3.5 py-2 rounded-xl flex items-center gap-1.5"
+                className="bg-blue-800 text-white font-bold text-xs px-3.5 py-2 rounded-xl flex items-center gap-1.5"
               >
                 <Printer className="w-4 h-4" />
                 <span>প্রিন্ট লিস্ট</span>
@@ -242,7 +242,7 @@ export default function AdminPortal() {
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-700">
                   {applications.map((app) => (
                     <tr key={app.id} className="hover:bg-slate-50 dark:hover:bg-slate-900/40">
-                      <td className="p-3 font-mono font-bold text-emerald-800 dark:text-emerald-400">{app.id}</td>
+                      <td className="p-3 font-mono font-bold text-blue-800 dark:text-cyan-400">{app.id}</td>
                       <td className="p-3 font-bold font-bangla">{app.applicantName_bn || app.applicantName_en}</td>
                       <td className="p-3 font-semibold">Class {app.appliedClass}</td>
                       <td className="p-3 font-mono">{app.phone}</td>
@@ -254,7 +254,7 @@ export default function AdminPortal() {
                               ? "bg-green-100 text-green-800"
                               : app.status === "Shortlisted"
                               ? "bg-blue-100 text-blue-800"
-                              : "bg-amber-100 text-amber-800"
+                              : "bg-blue-100 text-cyan-800"
                           }`}
                         >
                           {app.status}
@@ -290,7 +290,7 @@ export default function AdminPortal() {
             {/* Create new notice form */}
             <div className="bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
               <h3 className="text-xl font-extrabold text-slate-900 dark:text-white font-bangla flex items-center gap-2">
-                <Plus className="w-5 h-5 text-emerald-600" />
+                <Plus className="w-5 h-5 text-blue-600" />
                 <span>নতুন নোটিশ প্রকাশ করুন (Publish Notice)</span>
               </h3>
 
@@ -354,7 +354,7 @@ export default function AdminPortal() {
 
                   <button
                     type="submit"
-                    className="bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs px-6 py-2.5 rounded-xl shadow"
+                    className="bg-blue-800 hover:bg-slate-900 text-white font-bold text-xs px-6 py-2.5 rounded-xl shadow"
                   >
                     নোটিশ প্রকাশ করুন
                   </button>

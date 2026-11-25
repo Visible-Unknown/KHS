@@ -18,16 +18,16 @@ export default function RoutinePage() {
   return (
     <div className="bg-slate-50 dark:bg-slate-900 min-h-screen pb-20">
       {/* Banner */}
-      <div className="bg-gradient-to-r from-emerald-950 via-emerald-900 to-slate-950 text-white py-14 px-4">
+      <div className="bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 text-white py-14 px-4">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="max-w-3xl">
-            <span className="text-amber-400 text-xs font-bold uppercase tracking-widest bg-amber-400/10 border border-amber-400/30 px-3 py-1 rounded-full">
+            <span className="text-cyan-400 text-xs font-bold uppercase tracking-widest bg-blue-500/10 border border-cyan-400/30 px-3 py-1 rounded-full">
               {isBangla ? "একাডেমিক সময়সূচী" : "Academic Timetable"}
             </span>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mt-3 font-bangla tracking-tight">
               {isBangla ? "ক্লাস ও পরীক্ষা রুটিন" : "Class & Examination Routine"}
             </h1>
-            <p className="text-emerald-200/90 text-sm sm:text-base mt-2">
+            <p className="text-blue-200/90 text-sm sm:text-base mt-2">
               {isBangla
                 ? "শ্রেণিভিত্তিক নিয়মিত পাঠদান সময়সূচী ও পরীক্ষার রুটিন ডাউনলোড করুন"
                 : "Search and download daily classroom schedule and examination timetables"}
@@ -43,7 +43,7 @@ export default function RoutinePage() {
             onClick={() => setTab("class")}
             className={`px-5 py-2.5 rounded-xl font-bold text-sm transition flex items-center gap-2 ${
               tab === "class"
-                ? "bg-emerald-800 text-white shadow-md"
+                ? "bg-blue-800 text-white shadow-md"
                 : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
             }`}
           >
@@ -55,7 +55,7 @@ export default function RoutinePage() {
             onClick={() => setTab("exam")}
             className={`px-5 py-2.5 rounded-xl font-bold text-sm transition flex items-center gap-2 ${
               tab === "exam"
-                ? "bg-emerald-800 text-white shadow-md"
+                ? "bg-blue-800 text-white shadow-md"
                 : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
             }`}
           >
@@ -76,7 +76,7 @@ export default function RoutinePage() {
                     onClick={() => setSelectedClass(c)}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
                       selectedClass === c
-                        ? "bg-emerald-800 text-white"
+                        ? "bg-blue-800 text-white"
                         : "bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300"
                     }`}
                   >
@@ -87,7 +87,7 @@ export default function RoutinePage() {
 
               <button
                 onClick={() => alert(isBangla ? "রুটিন পিডিএফ ডাউনলোড শুরু হয়েছে।" : "Routine PDF downloaded.")}
-                className="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-bold text-xs px-4 py-2 rounded-xl flex items-center gap-1.5 border border-emerald-200"
+                className="bg-blue-50 hover:bg-blue-100 text-blue-800 dark:bg-slate-950 dark:text-cyan-300 font-bold text-xs px-4 py-2 rounded-xl flex items-center gap-1.5 border border-blue-200"
               >
                 <Download className="w-4 h-4" />
                 <span>{isBangla ? "রুটিন পিডিএফ ডাউনলোড" : "Download PDF"}</span>
@@ -110,7 +110,7 @@ export default function RoutinePage() {
                   {filtered.length > 0 ? (
                     filtered.map((item) => (
                       <tr key={item.id} className="hover:bg-slate-50 dark:hover:bg-slate-900/40">
-                        <td className="p-3.5 font-bold font-bangla text-emerald-900 dark:text-emerald-300">{item.day}</td>
+                        <td className="p-3.5 font-bold font-bangla text-slate-900 dark:text-cyan-300">{item.day}</td>
                         <td className="p-3.5 font-semibold text-slate-900 dark:text-white">
                           Period {item.period} ({item.time})
                         </td>
@@ -147,7 +147,7 @@ export default function RoutinePage() {
 
               <button
                 onClick={() => alert(isBangla ? "পরীক্ষার রুটিন ডাউনলোড হচ্ছে..." : "Exam routine downloaded.")}
-                className="bg-emerald-800 text-white font-bold text-xs px-4 py-2 rounded-xl flex items-center gap-1.5 shadow"
+                className="bg-blue-800 text-white font-bold text-xs px-4 py-2 rounded-xl flex items-center gap-1.5 shadow"
               >
                 <Download className="w-4 h-4" />
                 <span>{isBangla ? "রুটিন ডাউনলোড" : "Download PDF"}</span>
@@ -174,7 +174,7 @@ export default function RoutinePage() {
                     { date: "13 Dec 2026 (Sunday)", time: "10:00 AM - 01:00 PM", subject: "General Science / Physics", classes: "Classes 6 to 10" },
                   ].map((row, i) => (
                     <tr key={i} className="hover:bg-slate-50 dark:hover:bg-slate-900/40">
-                      <td className="p-3 font-bold text-emerald-800 dark:text-emerald-400">{row.date}</td>
+                      <td className="p-3 font-bold text-blue-800 dark:text-cyan-400">{row.date}</td>
                       <td className="p-3">{row.time}</td>
                       <td className="p-3 font-bold text-slate-800 dark:text-white">{row.subject}</td>
                       <td className="p-3 font-semibold text-slate-500">{row.classes}</td>

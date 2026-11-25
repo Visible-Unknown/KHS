@@ -11,16 +11,16 @@ export default function FacilitiesPage() {
 
   return (
     <div className="bg-slate-50 dark:bg-slate-900 min-h-screen pb-20">
-      <div className="bg-gradient-to-r from-emerald-950 via-emerald-900 to-slate-950 text-white py-14 px-4">
+      <div className="bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 text-white py-14 px-4">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="max-w-3xl">
-            <span className="text-amber-400 text-xs font-bold uppercase tracking-widest bg-amber-400/10 border border-amber-400/30 px-3 py-1 rounded-full">
+            <span className="text-cyan-400 text-xs font-bold uppercase tracking-widest bg-blue-500/10 border border-cyan-400/30 px-3 py-1 rounded-full">
               {isBangla ? "অবকাঠামো ও পরিবেশ" : "Campus Facilities"}
             </span>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mt-3 font-bangla tracking-tight">
               {isBangla ? "আধুনিক শিক্ষা ও ক্যাম্পাস সুযোগ-সুবিধা" : "World-Class Learning Infrastructure"}
             </h1>
-            <p className="text-emerald-200/90 text-sm sm:text-base mt-2">
+            <p className="text-blue-200/90 text-sm sm:text-base mt-2">
               {isBangla
                 ? "ডিজিটাল কম্পিউটার ল্যাব, অত্যাধুনিক বিজ্ঞানাগার, কেন্দ্রীয় লাইব্রেরি ও বিশাল খেলার মাঠ"
                 : "Explore our labs, sports facilities, digital smart classrooms, and hygienic canteen"}
@@ -45,7 +45,7 @@ export default function FacilitiesPage() {
                     className="object-cover hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent flex items-end p-5">
-                    <span className="text-xs font-bold bg-emerald-800 text-white px-3 py-1 rounded-full shadow">
+                    <span className="text-xs font-bold bg-blue-800 text-white px-3 py-1 rounded-full shadow">
                       Facility
                     </span>
                   </div>
@@ -61,8 +61,8 @@ export default function FacilitiesPage() {
 
                   <div className="pt-2 space-y-2">
                     {facility.features.map((feat, i) => (
-                      <div key={i} className="flex items-center gap-2 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <div key={i} className="flex items-center gap-2 text-xs font-semibold text-blue-800 dark:text-cyan-300">
+                        <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
                         <span>{feat}</span>
                       </div>
                     ))}

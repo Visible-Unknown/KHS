@@ -35,7 +35,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="bn" suppressHydrationWarning>
-      <body className="antialiased min-h-screen flex flex-col justify-between selection:bg-emerald-800 selection:text-white">
+      <body className="antialiased min-h-screen flex flex-col justify-between selection:bg-blue-800 selection:text-white">
         <LanguageProvider>
           <AuthProvider>
             <Header />

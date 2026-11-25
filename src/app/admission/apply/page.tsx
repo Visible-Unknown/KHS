@@ -115,7 +115,7 @@ export default function ApplyPage() {
           <div className="bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-10 border border-slate-200 dark:border-slate-700 shadow-xl space-y-8">
             {/* Header info */}
             <div className="border-b border-slate-200 dark:border-slate-700 pb-6 text-center">
-              <span className="text-emerald-700 dark:text-emerald-400 text-xs font-bold uppercase tracking-wider bg-emerald-100 dark:bg-emerald-950 px-3 py-1 rounded-full">
+              <span className="text-blue-700 dark:text-cyan-400 text-xs font-bold uppercase tracking-wider bg-blue-100 dark:bg-slate-950 px-3 py-1 rounded-full">
                 {isBangla ? "ভর্তি ফরম সেশন ২০২৬" : "Admission Form 2026"}
               </span>
               <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white font-bangla mt-2">
@@ -131,8 +131,8 @@ export default function ApplyPage() {
             <form onSubmit={handleSubmit} className="space-y-8">
               {/* Section 1: Applied Class & Student Basic */}
               <div className="space-y-4">
-                <h3 className="font-extrabold text-base text-emerald-900 dark:text-emerald-400 flex items-center gap-2 border-b pb-2">
-                  <Award className="w-5 h-5 text-emerald-600" />
+                <h3 className="font-extrabold text-base text-slate-900 dark:text-cyan-400 flex items-center gap-2 border-b pb-2">
+                  <Award className="w-5 h-5 text-blue-600" />
                   <span>{isBangla ? "১. আবেদনকৃত শ্রেণি ও শিক্ষার্থীর তথ্য" : "1. Applied Class & Student Identity"}</span>
                 </h3>
 
@@ -246,8 +246,8 @@ export default function ApplyPage() {
 
               {/* Section 2: Guardian Details */}
               <div className="space-y-4">
-                <h3 className="font-extrabold text-base text-emerald-900 dark:text-emerald-400 flex items-center gap-2 border-b pb-2">
-                  <User className="w-5 h-5 text-emerald-600" />
+                <h3 className="font-extrabold text-base text-slate-900 dark:text-cyan-400 flex items-center gap-2 border-b pb-2">
+                  <User className="w-5 h-5 text-blue-600" />
                   <span>{isBangla ? "২. পিতা, মাতা ও অভিভাবকের তথ্য" : "2. Parents & Guardian Details"}</span>
                 </h3>
 
@@ -327,8 +327,8 @@ export default function ApplyPage() {
 
               {/* Section 3: Photo Upload & Declaration */}
               <div className="space-y-4">
-                <h3 className="font-extrabold text-base text-emerald-900 dark:text-emerald-400 flex items-center gap-2 border-b pb-2">
-                  <Upload className="w-5 h-5 text-emerald-600" />
+                <h3 className="font-extrabold text-base text-slate-900 dark:text-cyan-400 flex items-center gap-2 border-b pb-2">
+                  <Upload className="w-5 h-5 text-blue-600" />
                   <span>{isBangla ? "৩. ছবি ও ঘোষণাপত্র" : "3. Photograph & Declaration"}</span>
                 </h3>
 
@@ -343,7 +343,7 @@ export default function ApplyPage() {
                     )}
                   </div>
                   <div className="space-y-1 text-center sm:text-left">
-                    <label className="cursor-pointer bg-emerald-800 hover:bg-emerald-700 text-white font-bold text-xs px-4 py-2 rounded-xl inline-block transition">
+                    <label className="cursor-pointer bg-blue-800 hover:bg-blue-700 text-white font-bold text-xs px-4 py-2 rounded-xl inline-block transition">
                       <span>{isBangla ? "ছবি নির্বাচন করুন" : "Upload Candidate Photo"}</span>
                       <input type="file" accept="image/*" onChange={handlePhotoChange} className="hidden" />
                     </label>
@@ -354,7 +354,7 @@ export default function ApplyPage() {
                 </div>
 
                 <div className="flex items-start gap-3 pt-2">
-                  <input type="checkbox" required id="declaration" className="mt-1 w-4 h-4 text-emerald-600 rounded" />
+                  <input type="checkbox" required id="declaration" className="mt-1 w-4 h-4 text-blue-600 rounded" />
                   <label htmlFor="declaration" className="text-xs text-slate-600 dark:text-slate-300 leading-normal">
                     {isBangla
                       ? "আমি প্রত্যয়ন করছি যে, ফরমে প্রদত্ত সকল তথ্য সত্য ও নির্ভুল। কোনো তথ্য অসত্য প্রমাণিত হলে আমার ভর্তি বাতিল বলে গণ্য হবে।"
@@ -373,9 +373,9 @@ export default function ApplyPage() {
                 </Link>
                 <button
                   type="submit"
-                  className="bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold px-8 py-3 rounded-xl text-sm transition shadow-lg shadow-emerald-950/20 flex items-center gap-2"
+                  className="bg-blue-800 hover:bg-slate-900 text-white font-extrabold px-8 py-3 rounded-xl text-sm transition shadow-lg shadow-blue-950/20 flex items-center gap-2"
                 >
-                  <Sparkles className="w-4 h-4 text-amber-300" />
+                  <Sparkles className="w-4 h-4 text-cyan-300" />
                   <span>{isBangla ? "আবেদন জমা দিন" : "Submit Application"}</span>
                 </button>
               </div>
@@ -384,16 +384,16 @@ export default function ApplyPage() {
         ) : (
           /* Submission Success & Official Printable Admit Card Receipt */
           <div className="space-y-6">
-            <div className="bg-emerald-50 dark:bg-emerald-950/60 p-4 rounded-2xl border border-emerald-300 dark:border-emerald-800 flex items-center justify-between no-print">
+            <div className="bg-blue-50 dark:bg-slate-950/60 p-4 rounded-2xl border border-blue-300 dark:border-blue-900 flex items-center justify-between no-print">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold">
+                <div className="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-emerald-950 dark:text-emerald-200 text-sm">
+                  <h4 className="font-bold text-zinc-950 dark:text-blue-200 text-sm">
                     {isBangla ? "আবেদন সফলভাবে গৃহীত হয়েছে!" : "Application Submitted Successfully!"}
                   </h4>
-                  <p className="text-xs text-emerald-800 dark:text-emerald-400">
+                  <p className="text-xs text-blue-800 dark:text-cyan-400">
                     {isBangla ? `আবেদন নম্বর: ${generatedAppId}` : `Application ID: ${generatedAppId}`}
                   </p>
                 </div>
@@ -402,7 +402,7 @@ export default function ApplyPage() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={handlePrint}
-                  className="bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs px-4 py-2 rounded-xl flex items-center gap-1.5 shadow-md"
+                  className="bg-blue-800 hover:bg-slate-900 text-white font-bold text-xs px-4 py-2 rounded-xl flex items-center gap-1.5 shadow-md"
                 >
                   <Printer className="w-4 h-4" />
                   <span>{isBangla ? "প্রবেশপত্র প্রিন্ট করুন" : "Print Admit Card"}</span>
@@ -419,15 +419,15 @@ export default function ApplyPage() {
             {/* Official Printable Admit Card / Receipt Area */}
             <div className="printable-area bg-white text-slate-900 p-8 rounded-3xl border-2 border-slate-300 shadow-xl space-y-6">
               {/* Card Header */}
-              <div className="border-b-2 border-emerald-900 pb-4 flex justify-between items-center">
+              <div className="border-b-2 border-slate-800 pb-4 flex justify-between items-center">
                 <div>
-                  <h2 className="text-xl font-black font-bangla text-emerald-950">
+                  <h2 className="text-xl font-black font-bangla text-zinc-950">
                     {SCHOOL_INFO.name_bn}
                   </h2>
                   <p className="text-xs font-semibold text-slate-600">
                     {SCHOOL_INFO.address_en} • EIIN: {SCHOOL_INFO.eiin}
                   </p>
-                  <span className="inline-block mt-1 font-bold text-xs bg-emerald-900 text-white px-2.5 py-0.5 rounded">
+                  <span className="inline-block mt-1 font-bold text-xs bg-slate-900 text-white px-2.5 py-0.5 rounded">
                     ভর্তি পরীক্ষার প্রবেশপত্র ও আবেদন রসিদ (SESSION 2026)
                   </span>
                 </div>
@@ -446,7 +446,7 @@ export default function ApplyPage() {
               {/* Candidate Info Table */}
               <div className="grid grid-cols-2 gap-4 text-xs">
                 <div className="space-y-1.5">
-                  <p><span className="font-bold text-slate-500">Application ID:</span> <span className="font-mono font-bold text-emerald-900 text-sm">{generatedAppId}</span></p>
+                  <p><span className="font-bold text-slate-500">Application ID:</span> <span className="font-mono font-bold text-slate-900 text-sm">{generatedAppId}</span></p>
                   <p><span className="font-bold text-slate-500">Candidate Name (EN):</span> <span className="font-bold uppercase">{formData.applicantName_en || "TANVIR AHMED"}</span></p>
                   <p><span className="font-bold text-slate-500">Father's Name:</span> <span className="font-semibold">{formData.fatherName_en || "MD. RAFIQUL ISLAM"}</span></p>
                   <p><span className="font-bold text-slate-500">Mother's Name:</span> <span className="font-semibold">{formData.motherName_en || "MST. SHAMSUNNAHAR"}</span></p>
@@ -481,7 +481,7 @@ export default function ApplyPage() {
                 </div>
                 <div className="text-right">
                   <div className="w-36 border-b border-slate-400 mb-1"></div>
-                  <span className="text-emerald-950 font-black">আহ্বায়ক, ভর্তি কমিটি ও প্রধান শিক্ষক</span>
+                  <span className="text-zinc-950 font-black">আহ্বায়ক, ভর্তি কমিটি ও প্রধান শিক্ষক</span>
                 </div>
               </div>
             </div>

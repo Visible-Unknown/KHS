@@ -9,13 +9,11 @@ import {
   MapPin,
   Phone,
   Mail,
-  ExternalLink,
-  Heart,
   ChevronRight,
   ShieldCheck,
-  Award,
   Facebook,
-  Youtube
+  Youtube,
+  ArrowUpRight
 } from "lucide-react";
 
 export default function Footer() {
@@ -40,39 +38,41 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="relative bg-gradient-to-b from-slate-950 via-[#0a1a12] to-[#071510] text-slate-300 pt-0 pb-8">
-      {/* Decorative Top Gradient Line */}
-      <div className="h-1 w-full bg-gradient-to-r from-emerald-600 via-amber-500 to-emerald-600" />
+    <footer className="relative bg-[#09090b] text-zinc-300 pt-16 pb-10 border-t border-zinc-800 overflow-hidden">
+      {/* Background Dot Texture */}
+      <div className="absolute inset-0 bg-dot-pattern opacity-40 pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 pb-12 border-b border-white/5">
-          {/* ── Col 1: Identity ── */}
+      <div className="relative z-10 max-w-[1600px] mx-auto px-4 sm:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-14 border-b border-zinc-800">
+          {/* ── Col 1: Brand ── */}
           <div className="space-y-5">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald-900 text-amber-400 flex items-center justify-center shadow-lg shadow-emerald-900/30">
-                <GraduationCap className="w-7 h-7" />
+              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-950 text-white flex items-center justify-center shadow-lg shadow-blue-600/20 border border-blue-400/20">
+                <GraduationCap className="w-6 h-6 text-cyan-300" />
               </div>
               <div>
-                <h3 className="font-bold text-white text-base font-bangla">{t.schoolName}</h3>
-                <p className="text-[11px] text-emerald-400/80 font-medium">
+                <h3 className="font-black text-white text-base tracking-tight font-bangla">{t.schoolName}</h3>
+                <p className="text-[11px] text-zinc-400 font-mono">
                   {t.eiin}: {SCHOOL_INFO.eiin} | {t.estd}: {SCHOOL_INFO.estd}
                 </p>
               </div>
             </div>
 
-            <p className="text-sm text-slate-400/90 leading-relaxed">{t.footer.aboutSchool}</p>
+            <p className="text-sm text-zinc-400 leading-relaxed font-light">{t.footer.aboutSchool}</p>
 
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold bg-emerald-900/30 text-emerald-300/90 px-3 py-1.5 rounded-full border border-emerald-800/30">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              {isBangla ? "স্বীকৃত ও অনুমোদিত শিক্ষা প্রতিষ্ঠান" : "Govt. Approved Secondary Institution"}
-            </span>
+            <div>
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium bg-zinc-900 text-blue-400 px-3 py-1.5 rounded-lg border border-zinc-800">
+                <ShieldCheck className="w-3.5 h-3.5" />
+                {isBangla ? "স্বীকৃত ও অনুমোদিত শিক্ষা প্রতিষ্ঠান" : "Govt. Approved Secondary Institution"}
+              </span>
+            </div>
 
-            {/* Social Icons */}
+            {/* Social Links */}
             <div className="flex items-center gap-2 pt-1">
-              <a href="#" className="w-9 h-9 rounded-xl bg-white/5 hover:bg-blue-600/20 border border-white/5 hover:border-blue-500/30 flex items-center justify-center text-slate-400 hover:text-blue-400 transition-all duration-300">
+              <a href="#" className="w-9 h-9 rounded-lg bg-zinc-900 hover:bg-blue-600 hover:text-white border border-zinc-800 flex items-center justify-center text-zinc-400 transition-all duration-200">
                 <Facebook className="w-4 h-4" />
               </a>
-              <a href="#" className="w-9 h-9 rounded-xl bg-white/5 hover:bg-red-600/20 border border-white/5 hover:border-red-500/30 flex items-center justify-center text-slate-400 hover:text-red-400 transition-all duration-300">
+              <a href="#" className="w-9 h-9 rounded-lg bg-zinc-900 hover:bg-rose-600 hover:text-white border border-zinc-800 flex items-center justify-center text-zinc-400 transition-all duration-200">
                 <Youtube className="w-4 h-4" />
               </a>
             </div>
@@ -80,15 +80,15 @@ export default function Footer() {
 
           {/* ── Col 2: Quick Links ── */}
           <div>
-            <h4 className="text-white font-bold text-sm mb-5 flex items-center gap-2">
-              <span className="w-8 h-px bg-gradient-to-r from-amber-500 to-transparent" />
+            <h4 className="text-white font-bold text-xs uppercase tracking-wider mb-5 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-blue-500" />
               {t.footer.quickLinks}
             </h4>
             <ul className="space-y-2.5 text-sm">
               {quickLinks.map((link, i) => (
                 <li key={i}>
-                  <Link href={link.href} className="group flex items-center gap-2 text-slate-400 hover:text-white transition-colors duration-300">
-                    <ChevronRight className="w-3.5 h-3.5 text-emerald-600/60 group-hover:text-amber-400 group-hover:translate-x-0.5 transition-all duration-300" />
+                  <Link href={link.href} className="group flex items-center gap-2 text-zinc-400 hover:text-white transition-colors duration-200">
+                    <ChevronRight className="w-3.5 h-3.5 text-zinc-600 group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-200" />
                     <span>{link.label}</span>
                   </Link>
                 </li>
@@ -98,8 +98,8 @@ export default function Footer() {
 
           {/* ── Col 3: Academic Links ── */}
           <div>
-            <h4 className="text-white font-bold text-sm mb-5 flex items-center gap-2">
-              <span className="w-8 h-px bg-gradient-to-r from-emerald-500 to-transparent" />
+            <h4 className="text-white font-bold text-xs uppercase tracking-wider mb-5 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-cyan-400" />
               {t.footer.academicLinks}
             </h4>
             <ul className="space-y-2.5 text-sm">
@@ -107,13 +107,13 @@ export default function Footer() {
                 <li key={i}>
                   <Link
                     href={link.href}
-                    className={`group flex items-center gap-2 transition-colors duration-300 ${
+                    className={`group flex items-center gap-2 transition-colors duration-200 ${
                       link.highlight
-                        ? "text-amber-300/90 hover:text-amber-200 font-semibold"
-                        : "text-slate-400 hover:text-white"
+                        ? "text-blue-400 hover:text-blue-300 font-semibold"
+                        : "text-zinc-400 hover:text-white"
                     }`}
                   >
-                    <ChevronRight className={`w-3.5 h-3.5 group-hover:translate-x-0.5 transition-all duration-300 ${link.highlight ? "text-amber-400/70" : "text-emerald-600/60 group-hover:text-amber-400"}`} />
+                    <ChevronRight className={`w-3.5 h-3.5 group-hover:translate-x-1 transition-all duration-200 ${link.highlight ? "text-blue-400" : "text-zinc-600 group-hover:text-cyan-400"}`} />
                     <span>{link.label}</span>
                   </Link>
                 </li>
@@ -123,28 +123,28 @@ export default function Footer() {
 
           {/* ── Col 4: Contact ── */}
           <div className="space-y-4">
-            <h4 className="text-white font-bold text-sm mb-5 flex items-center gap-2">
-              <span className="w-8 h-px bg-gradient-to-r from-amber-500 to-transparent" />
+            <h4 className="text-white font-bold text-xs uppercase tracking-wider mb-5 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-blue-500" />
               {t.footer.contactInfo}
             </h4>
 
-            <div className="flex items-start gap-3 text-sm text-slate-400">
-              <div className="w-8 h-8 rounded-lg bg-emerald-900/30 border border-emerald-800/20 flex items-center justify-center shrink-0 mt-0.5">
-                <MapPin className="w-4 h-4 text-emerald-400/70" />
+            <div className="flex items-start gap-3 text-sm text-zinc-400">
+              <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center shrink-0 mt-0.5">
+                <MapPin className="w-4 h-4 text-blue-400" />
               </div>
               <span className="leading-relaxed">{isBangla ? SCHOOL_INFO.address_bn : SCHOOL_INFO.address_en}</span>
             </div>
 
-            <div className="flex items-center gap-3 text-sm text-slate-400">
-              <div className="w-8 h-8 rounded-lg bg-emerald-900/30 border border-emerald-800/20 flex items-center justify-center shrink-0">
-                <Phone className="w-4 h-4 text-emerald-400/70" />
+            <div className="flex items-center gap-3 text-sm text-zinc-400">
+              <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center shrink-0">
+                <Phone className="w-4 h-4 text-cyan-400" />
               </div>
               <span>{SCHOOL_INFO.phone}</span>
             </div>
 
-            <div className="flex items-center gap-3 text-sm text-slate-400">
-              <div className="w-8 h-8 rounded-lg bg-emerald-900/30 border border-emerald-800/20 flex items-center justify-center shrink-0">
-                <Mail className="w-4 h-4 text-emerald-400/70" />
+            <div className="flex items-center gap-3 text-sm text-zinc-400">
+              <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center shrink-0">
+                <Mail className="w-4 h-4 text-blue-400" />
               </div>
               <span className="truncate">{SCHOOL_INFO.email}</span>
             </div>
@@ -152,29 +152,24 @@ export default function Footer() {
             <div className="pt-2">
               <Link
                 href="/contact"
-                className="inline-block bg-gradient-to-r from-emerald-800/60 to-emerald-900/60 hover:from-emerald-700/80 hover:to-emerald-800/80 text-emerald-100 font-medium text-xs px-5 py-2.5 rounded-xl border border-emerald-700/20 hover:border-emerald-600/30 transition-all duration-300 shadow-sm"
+                className="inline-flex items-center gap-2 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 hover:text-white font-medium text-xs px-4 py-2.5 rounded-xl border border-zinc-800 transition-all duration-200 shadow-sm"
               >
-                {isBangla ? "গুগল ম্যাপে দেখুন ও মতামত পাঠান →" : "View Map & Send Feedback →"}
+                <span>{isBangla ? "গুগল ম্যাপে দেখুন ও মতামত পাঠান" : "View Map & Feedback"}</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-blue-400" />
               </Link>
             </div>
           </div>
         </div>
 
         {/* ── Bottom Bar ── */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500/80 gap-4">
-          <p className="flex items-center gap-1.5">
-            {t.footer.rights}
-            <span className="mx-1 text-slate-700">•</span>
-            <span className="inline-flex items-center gap-1 text-slate-500/60">
-              Crafted with <Heart className="w-3 h-3 text-rose-500/60" /> in Mymensingh
-            </span>
-          </p>
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 gap-4">
+          <p>{t.footer.rights}</p>
           <div className="flex items-center gap-4">
-            <Link href="/about#rules" className="hover:text-slate-300 transition-colors">
+            <Link href="/about#rules" className="hover:text-zinc-300 transition-colors">
               {isBangla ? "গোপনীয়তা ও শর্তাবলী" : "Privacy Policy"}
             </Link>
-            <span className="text-slate-800">•</span>
-            <Link href="/login" className="hover:text-slate-300 transition-colors">
+            <span className="text-zinc-700">•</span>
+            <Link href="/login" className="hover:text-zinc-300 transition-colors">
               {isBangla ? "প্রশাসনিক লগইন" : "Admin Login"}
             </Link>
           </div>

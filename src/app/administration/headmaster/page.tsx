@@ -10,9 +10,9 @@ export default function HeadmasterPage() {
 
   return (
     <div className="bg-slate-50 dark:bg-slate-900 min-h-screen pb-20">
-      <div className="bg-gradient-to-r from-emerald-950 via-emerald-900 to-slate-950 text-white py-14 px-4">
+      <div className="bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 text-white py-14 px-4">
         <div className="max-w-4xl mx-auto">
-          <span className="text-amber-400 text-xs font-bold uppercase tracking-widest bg-amber-400/10 border border-amber-400/30 px-3 py-1 rounded-full">
+          <span className="text-cyan-400 text-xs font-bold uppercase tracking-widest bg-blue-500/10 border border-cyan-400/30 px-3 py-1 rounded-full">
             {isBangla ? "প্রশাসনিক বার্তা" : "Administrative Message"}
           </span>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mt-3 font-bangla tracking-tight">
@@ -24,7 +24,7 @@ export default function HeadmasterPage() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-12">
         <div className="bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-10 border border-slate-200 dark:border-slate-700 shadow-xl space-y-8">
           <div className="flex flex-col sm:flex-row gap-6 items-center border-b border-slate-100 dark:border-slate-700 pb-8">
-            <div className="relative w-36 h-36 rounded-3xl overflow-hidden shrink-0 border-4 border-emerald-600 shadow-lg">
+            <div className="relative w-36 h-36 rounded-3xl overflow-hidden shrink-0 border-4 border-blue-600 shadow-lg">
               <Image
                 src="https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=400&auto=format&fit=crop"
                 alt="Headmaster"
@@ -36,7 +36,7 @@ export default function HeadmasterPage() {
               <h2 className="text-2xl font-black text-slate-900 dark:text-white font-bangla">
                 {t.speeches.headmasterName}
               </h2>
-              <p className="text-sm font-bold text-emerald-700 dark:text-emerald-400">
+              <p className="text-sm font-bold text-blue-700 dark:text-cyan-400">
                 {t.speeches.headmasterDesignation}
               </p>
               <p className="text-xs text-slate-500">
@@ -49,7 +49,7 @@ export default function HeadmasterPage() {
           </div>
 
           <div className="space-y-4 text-slate-700 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
-            <p className="font-semibold text-emerald-900 dark:text-emerald-300 text-base">
+            <p className="font-semibold text-slate-900 dark:text-cyan-300 text-base">
               {isBangla ? "বিসমিল্লাহির রাহমানির রাহিম।" : "In the name of Allah, Most Gracious, Most Merciful."}
             </p>
             <p>

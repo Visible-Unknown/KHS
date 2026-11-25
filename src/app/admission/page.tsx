@@ -80,16 +80,16 @@ export default function AdmissionPage() {
   return (
     <div className="bg-slate-50 dark:bg-slate-900 min-h-screen pb-20">
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-emerald-950 via-emerald-900 to-slate-950 text-white py-16 px-4">
+      <div className="bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 text-white py-16 px-4">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="max-w-3xl">
-            <span className="text-amber-400 text-xs font-bold uppercase tracking-widest bg-amber-400/10 border border-amber-400/30 px-3 py-1 rounded-full">
+            <span className="text-cyan-400 text-xs font-bold uppercase tracking-widest bg-blue-500/10 border border-cyan-400/30 px-3 py-1 rounded-full">
               {isBangla ? "শিক্ষাবর্ষ ২০২৬ ভর্তি তথ্য" : "Admissions 2026"}
             </span>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mt-3 font-bangla tracking-tight">
               {isBangla ? "কেওয়াটখালী উচ্চ বিদ্যালয়ে ভর্তি কার্যক্রম" : "Enroll into Kewatlhali High School"}
             </h1>
-            <p className="text-emerald-200/90 text-sm sm:text-base mt-2">
+            <p className="text-blue-200/90 text-sm sm:text-base mt-2">
               {isBangla
                 ? "৬ষ্ঠ থেকে ৯ম শ্রেণিতে অনলাইন আবেদন গ্রহণ চলছে। ঘরে বসেই আবেদন করুন ও প্রবেশপত্র প্রিন্ট করুন।"
                 : "Online admission applications are open for classes 6 to 9. Apply online and download admit cards instantly."}
@@ -98,7 +98,7 @@ export default function AdmissionPage() {
             <div className="flex flex-wrap items-center gap-3 mt-6">
               <Link
                 href="/admission/apply"
-                className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-6 py-3 rounded-xl text-sm transition shadow-lg shadow-amber-500/25 flex items-center gap-2"
+                className="bg-blue-600 hover:bg-cyan-600 text-slate-950 font-bold px-6 py-3 rounded-xl text-sm transition shadow-lg shadow-cyan-500/25 flex items-center gap-2"
               >
                 <span>{isBangla ? "এখনই আবেদন করুন" : "Apply Online Now"}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -108,7 +108,7 @@ export default function AdmissionPage() {
                 href="/admission/status"
                 className="bg-white/10 hover:bg-white/20 text-white font-semibold px-5 py-3 rounded-xl text-sm border border-white/20 transition flex items-center gap-2"
               >
-                <Search className="w-4 h-4 text-emerald-400" />
+                <Search className="w-4 h-4 text-cyan-400" />
                 <span>{isBangla ? "আবেদন স্থিতি ও প্রবেশপত্র যাচাই" : "Check Application Status"}</span>
               </Link>
             </div>
@@ -120,7 +120,7 @@ export default function AdmissionPage() {
         {/* Visual 6-Step Admission Workflow */}
         <section>
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-emerald-700 dark:text-emerald-400 text-xs font-bold uppercase tracking-wider bg-emerald-100 dark:bg-emerald-950 px-3 py-1 rounded-full">
+            <span className="text-blue-700 dark:text-cyan-400 text-xs font-bold uppercase tracking-wider bg-blue-100 dark:bg-slate-950 px-3 py-1 rounded-full">
               {isBangla ? "সহজ ৬টি ধাপ" : "6-Step Process"}
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white font-bangla mt-2">
@@ -138,7 +138,7 @@ export default function AdmissionPage() {
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <div className="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 flex items-center justify-center font-bold">
+                      <div className="w-12 h-12 rounded-2xl bg-blue-100 dark:bg-slate-950 text-blue-800 dark:text-cyan-300 flex items-center justify-center font-bold">
                         <Icon className="w-6 h-6" />
                       </div>
                       <span className="text-2xl font-black text-slate-300 dark:text-slate-600 font-bangla">
@@ -174,7 +174,7 @@ export default function AdmissionPage() {
 
             <button
               onClick={() => alert(isBangla ? "ভর্তি প্রসপেক্টাস ও নীতিমালা ডাউনলোড হচ্ছে..." : "Admission circular PDF downloaded.")}
-              className="inline-flex items-center gap-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs px-4 py-2.5 rounded-xl border border-emerald-200 transition"
+              className="inline-flex items-center gap-2 bg-blue-50 hover:bg-blue-100 text-blue-800 font-bold text-xs px-4 py-2.5 rounded-xl border border-blue-200 transition"
             >
               <Download className="w-4 h-4" />
               <span>{isBangla ? "পূর্ণাঙ্গ বিজ্ঞপ্তি ডাউনলোড (PDF)" : "Download Prospectus (PDF)"}</span>
@@ -203,7 +203,7 @@ export default function AdmissionPage() {
                     <td className="p-3.5 font-bold text-slate-900 dark:text-white font-bangla">{row.class}</td>
                     <td className="p-3.5">{row.seats}</td>
                     <td className="p-3.5 text-slate-600 dark:text-slate-400">{row.deadline}</td>
-                    <td className="p-3.5 font-semibold text-emerald-700 dark:text-emerald-400">{row.exam}</td>
+                    <td className="p-3.5 font-semibold text-blue-700 dark:text-cyan-400">{row.exam}</td>
                     <td className="p-3.5">
                       <span className="px-2.5 py-1 bg-green-100 dark:bg-green-950 text-green-800 dark:text-green-300 rounded-md text-xs font-bold">
                         {isBangla ? "চলমান" : "Active"}

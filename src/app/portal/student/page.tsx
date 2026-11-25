@@ -27,17 +27,17 @@ export default function StudentPortal() {
   return (
     <div className="bg-slate-50 dark:bg-slate-900 min-h-screen pb-20">
       {/* Header */}
-      <div className="bg-emerald-950 text-white border-b border-emerald-900 py-6 px-4 sm:px-6">
+      <div className="bg-slate-950 text-white border-b border-slate-800 py-6 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-xl bg-blue-600 text-slate-950 flex items-center justify-center font-bold">
               <GraduationCap className="w-6 h-6" />
             </div>
             <div>
               <h1 className="font-extrabold text-lg text-white font-bangla">
                 শিক্ষার্থী ও অভিভাবক ড্যাশবোর্ড
               </h1>
-              <p className="text-xs text-emerald-300">
+              <p className="text-xs text-cyan-300">
                 {user?.name_bn || "সাদিয়া আফরোজ তুলি"} • রোল: {user?.roll || "১০১"} • শ্রেণি: ১০ম (শাখা ক)
               </p>
             </div>
@@ -48,7 +48,7 @@ export default function StudentPortal() {
               logout();
               router.push("/login");
             }}
-            className="inline-flex items-center gap-1.5 bg-emerald-900 hover:bg-emerald-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition border border-emerald-700"
+            className="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-blue-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition border border-blue-700"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>লগআউট</span>
@@ -74,14 +74,14 @@ export default function StudentPortal() {
           <div className="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm flex items-center justify-between">
             <div>
               <span className="text-xs font-bold text-slate-500">সর্বশেষ বার্ষিক ফলাফল</span>
-              <h3 className="text-3xl font-black text-emerald-700 font-mono mt-1">
+              <h3 className="text-3xl font-black text-blue-700 font-mono mt-1">
                 GPA {marksheet.gpa.toFixed(2)}
               </h3>
-              <span className="text-xs font-bold text-amber-600">Grade: {marksheet.grade}</span>
+              <span className="text-xs font-bold text-cyan-600">Grade: {marksheet.grade}</span>
             </div>
             <Link
               href="/results"
-              className="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs px-3.5 py-2 rounded-xl border border-emerald-200"
+              className="bg-blue-50 hover:bg-blue-100 text-blue-800 font-bold text-xs px-3.5 py-2 rounded-xl border border-blue-200"
             >
               মার্কশিট দেখুন
             </Link>
@@ -97,7 +97,7 @@ export default function StudentPortal() {
             </div>
             <Link
               href="/academic/routine"
-              className="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs px-3.5 py-2 rounded-xl border border-emerald-200"
+              className="bg-blue-50 hover:bg-blue-100 text-blue-800 font-bold text-xs px-3.5 py-2 rounded-xl border border-blue-200"
             >
               রুটিন দেখুন
             </Link>
@@ -117,7 +117,7 @@ export default function StudentPortal() {
             </div>
             <button
               onClick={() => window.print()}
-              className="bg-emerald-800 text-white font-bold text-xs px-4 py-2 rounded-xl flex items-center gap-1.5"
+              className="bg-blue-800 text-white font-bold text-xs px-4 py-2 rounded-xl flex items-center gap-1.5"
             >
               <Printer className="w-4 h-4" />
               <span>প্রিন্ট মার্কশিট</span>
@@ -140,9 +140,9 @@ export default function StudentPortal() {
                   <tr key={sub.code} className="hover:bg-slate-50 dark:hover:bg-slate-900/40">
                     <td className="p-3 font-mono">{sub.code}</td>
                     <td className="p-3 font-bold font-bangla">{sub.name_bn}</td>
-                    <td className="p-3 text-center font-bold text-emerald-800">{sub.total}</td>
+                    <td className="p-3 text-center font-bold text-blue-800">{sub.total}</td>
                     <td className="p-3 text-center font-mono">{sub.gradePoint.toFixed(1)}</td>
-                    <td className="p-3 text-center font-bold text-emerald-700">{sub.letterGrade}</td>
+                    <td className="p-3 text-center font-bold text-blue-700">{sub.letterGrade}</td>
                   </tr>
                 ))}
               </tbody>

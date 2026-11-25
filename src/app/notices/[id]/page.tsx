@@ -31,7 +31,7 @@ export default function NoticeDetailPage() {
         <div className="flex items-center justify-between no-print">
           <Link
             href="/notices"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-emerald-700"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-blue-700"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>{isBangla ? "সকল নোটিশে ফিরে যান" : "Back to Notices"}</span>
@@ -40,7 +40,7 @@ export default function NoticeDetailPage() {
           <div className="flex items-center gap-2">
             <button
               onClick={() => window.print()}
-              className="bg-emerald-800 text-white font-bold text-xs px-3.5 py-2 rounded-xl flex items-center gap-1.5 shadow"
+              className="bg-blue-800 text-white font-bold text-xs px-3.5 py-2 rounded-xl flex items-center gap-1.5 shadow"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>{isBangla ? "প্রিন্ট" : "Print Notice"}</span>
@@ -58,11 +58,11 @@ export default function NoticeDetailPage() {
         {/* Notice Sheet */}
         <div className="printable-area bg-white text-slate-900 p-8 sm:p-12 rounded-3xl border border-slate-200 shadow-xl space-y-8">
           {/* Institutional Header */}
-          <div className="text-center border-b-2 border-emerald-900 pb-6">
-            <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-emerald-900 text-amber-400 mb-2">
+          <div className="text-center border-b-2 border-slate-800 pb-6">
+            <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-slate-900 text-cyan-400 mb-2">
               <GraduationCap className="w-8 h-8" />
             </div>
-            <h2 className="text-2xl font-black font-bangla text-emerald-950">
+            <h2 className="text-2xl font-black font-bangla text-zinc-950">
               {SCHOOL_INFO.name_bn}
             </h2>
             <p className="text-xs text-slate-600">
@@ -85,7 +85,7 @@ export default function NoticeDetailPage() {
               {isBangla ? notice.title_bn : notice.title_en}
             </h1>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 uppercase">
+              <span className="text-xs font-bold text-blue-800 bg-blue-50 px-2 py-0.5 rounded border border-blue-200 uppercase">
                 Category: {notice.category}
               </span>
               {notice.isUrgent && (
@@ -110,7 +110,7 @@ export default function NoticeDetailPage() {
           <div className="pt-12 flex justify-end text-xs text-slate-700 font-bold">
             <div className="text-center">
               <div className="w-36 border-b border-slate-400 mb-1"></div>
-              <p className="text-emerald-950 font-black">এ. কে. এম. রফিকুল ইসলাম</p>
+              <p className="text-zinc-950 font-black">এ. কে. এম. রফিকুল ইসলাম</p>
               <p className="text-slate-500 font-semibold">প্রধান শিক্ষক</p>
               <p className="text-slate-500">কেওয়াটখালী উচ্চ বিদ্যালয়, ময়মনসিংহ</p>
             </div>

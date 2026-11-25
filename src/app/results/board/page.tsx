@@ -13,16 +13,16 @@ export default function BoardResultsPage() {
   return (
     <div className="bg-slate-50 dark:bg-slate-900 min-h-screen pb-20">
       {/* Banner */}
-      <div className="bg-gradient-to-r from-emerald-950 via-emerald-900 to-slate-950 text-white py-14 px-4">
+      <div className="bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 text-white py-14 px-4">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="max-w-3xl">
-            <span className="text-amber-400 text-xs font-bold uppercase tracking-widest bg-amber-400/10 border border-amber-400/30 px-3 py-1 rounded-full">
+            <span className="text-cyan-400 text-xs font-bold uppercase tracking-widest bg-blue-500/10 border border-cyan-400/30 px-3 py-1 rounded-full">
               {isBangla ? "বোর্ড পরীক্ষার ইতিহাস" : "Board Examination Archive"}
             </span>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mt-3 font-bangla tracking-tight">
               {isBangla ? "এসএসসি পরীক্ষার সাফল্য ও পরিসংখ্যান" : "SSC Board Examination Performance"}
             </h1>
-            <p className="text-emerald-200/90 text-sm sm:text-base mt-2">
+            <p className="text-blue-200/90 text-sm sm:text-base mt-2">
               {isBangla
                 ? "ময়মনসিংহ শিক্ষা বোর্ডে বিগত বছরগুলোতে কেওয়াটখালী উচ্চ বিদ্যালয়ের অবিস্মরণীয় অর্জন"
                 : "Consistent high passing rates and GPA-5 accomplishments under BISE Mymensingh"}
@@ -35,24 +35,24 @@ export default function BoardResultsPage() {
         {/* Top Summary Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
           <div className="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm flex items-center gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 flex items-center justify-center">
+            <div className="w-14 h-14 rounded-2xl bg-blue-100 dark:bg-slate-950 text-blue-800 dark:text-cyan-300 flex items-center justify-center">
               <TrendingUp className="w-7 h-7" />
             </div>
             <div>
               <span className="text-xs text-slate-500 font-semibold block">{isBangla ? "গড় পাসের হার" : "Average Pass Rate"}</span>
               <span className="text-2xl font-black text-slate-900 dark:text-white font-bangla">৯৮.৪%</span>
-              <span className="text-[11px] text-emerald-600 font-bold block">{isBangla ? "বিগত ৬ বছরের গড়" : "Last 6 Years Avg"}</span>
+              <span className="text-[11px] text-blue-600 font-bold block">{isBangla ? "বিগত ৬ বছরের গড়" : "Last 6 Years Avg"}</span>
             </div>
           </div>
 
           <div className="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm flex items-center gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 flex items-center justify-center">
+            <div className="w-14 h-14 rounded-2xl bg-blue-100 dark:bg-cyan-950 text-cyan-800 dark:text-cyan-300 flex items-center justify-center">
               <Award className="w-7 h-7" />
             </div>
             <div>
               <span className="text-xs text-slate-500 font-semibold block">{isBangla ? "সর্বমোট জিপিএ-৫" : "Total GPA-5 Scored"}</span>
               <span className="text-2xl font-black text-slate-900 dark:text-white font-bangla">৩৮৬+</span>
-              <span className="text-[11px] text-amber-600 font-bold block">{isBangla ? "বিজ্ঞান ও ব্যবসায় শিক্ষা" : "Science & Commerce"}</span>
+              <span className="text-[11px] text-cyan-600 font-bold block">{isBangla ? "বিজ্ঞান ও ব্যবসায় শিক্ষা" : "Science & Commerce"}</span>
             </div>
           </div>
 
@@ -96,15 +96,15 @@ export default function BoardResultsPage() {
               <tbody className="divide-y divide-slate-100 dark:divide-slate-700">
                 {MOCK_BOARD_RESULTS.map((row) => (
                   <tr key={row.year} className="hover:bg-slate-50 dark:hover:bg-slate-900/40">
-                    <td className="p-3.5 font-bold font-mono text-emerald-800 dark:text-emerald-400">{row.year}</td>
+                    <td className="p-3.5 font-bold font-mono text-blue-800 dark:text-cyan-400">{row.year}</td>
                     <td className="p-3.5">{row.appeared}</td>
                     <td className="p-3.5 font-semibold text-slate-900 dark:text-white">{row.passed}</td>
-                    <td className="p-3.5 font-bold text-amber-600">{row.gpa5}</td>
+                    <td className="p-3.5 font-bold text-cyan-600">{row.gpa5}</td>
                     <td className="p-3.5 font-bold">{row.passRate}%</td>
                     <td className="p-3.5 w-48">
                       <div className="w-full bg-slate-100 dark:bg-slate-700 h-3 rounded-full overflow-hidden">
                         <div
-                          className="bg-emerald-600 h-full rounded-full transition-all duration-500"
+                          className="bg-blue-600 h-full rounded-full transition-all duration-500"
                           style={{ width: `${row.passRate}%` }}
                         />
                       </div>

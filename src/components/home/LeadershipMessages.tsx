@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
-import { Quote, ArrowRight, Award, GraduationCap } from "lucide-react";
+import { Quote, ArrowRight, GraduationCap, ArrowUpRight } from "lucide-react";
 
 export default function LeadershipMessages() {
   const { t, isBangla } = useLanguage();
@@ -19,8 +19,7 @@ export default function LeadershipMessages() {
       subtitle_bn: "ব্যবস্থাপনা কমিটি",
       subtitle_en: "School Management",
       href: "/administration/chairman",
-      accentColor: "border-amber-400/60",
-      dotColor: "bg-amber-500",
+      accentDot: "bg-blue-600",
     },
     {
       designation: t.speeches.headmasterDesignation,
@@ -31,46 +30,42 @@ export default function LeadershipMessages() {
       subtitle_bn: "একাডেমিক প্রশাসন",
       subtitle_en: "Academic Administration",
       href: "/administration/headmaster",
-      accentColor: "border-emerald-500/60",
-      dotColor: "bg-emerald-600",
+      accentDot: "bg-cyan-500",
     },
   ];
 
   return (
-    <section className="py-20 bg-[#fafaf8] dark:bg-slate-950/60">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+    <section className="py-20 bg-[#faf9f6] dark:bg-[#09090b] relative">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400 bg-emerald-100/80 dark:bg-emerald-950/60 px-3 py-1.5 rounded-full mb-3">
+        <div className="mb-12">
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 px-3 py-1 rounded-md mb-3 border border-blue-200/60 dark:border-blue-900/40">
             <GraduationCap className="w-3.5 h-3.5" />
-            {isBangla ? "নেতৃত্বের বাণী" : "Leadership Messages"}
+            {isBangla ? "নেতৃত্বের বাণী" : "School Leadership"}
           </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white font-bangla">
-            {isBangla ? "সভাপতি ও প্রধান শিক্ষকের বাণী" : "Messages from Our Leaders"}
+          <h2 className="text-2xl sm:text-4xl font-black text-zinc-950 dark:text-white font-bangla tracking-tight">
+            {isBangla ? "সভাপতি ও প্রধান শিক্ষকের বাণী" : "Messages from Leadership"}
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {leaders.map((leader, idx) => (
             <div
               key={idx}
-              className="group bg-white dark:bg-slate-900/80 p-7 sm:p-9 rounded-3xl border border-slate-200/60 dark:border-slate-800/60 shadow-[0_2px_8px_rgba(0,0,0,0.03),0_8px_24px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_16px_rgba(0,0,0,0.05),0_20px_40px_rgba(0,0,0,0.08)] transition-all duration-500 hover:-translate-y-1 relative overflow-hidden flex flex-col justify-between"
+              className="group bg-white dark:bg-[#121217] p-7 sm:p-9 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 hover:border-zinc-300 dark:hover:border-zinc-700 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
             >
-              {/* Decorative Quote */}
-              <Quote className="w-16 h-16 text-emerald-600/[0.06] absolute right-4 top-4" />
-
               <div>
-                {/* Designation Badge */}
-                <div className="flex items-center gap-2 mb-5">
-                  <span className={`w-2 h-2 rounded-full ${leader.dotColor}`} />
-                  <span className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                {/* Header Tag */}
+                <div className="flex items-center gap-2 mb-6">
+                  <span className={`w-2 h-2 rounded-full ${leader.accentDot}`} />
+                  <span className="text-xs font-bold uppercase tracking-wider text-zinc-500">
                     {leader.designation}
                   </span>
                 </div>
 
-                {/* Profile */}
+                {/* Profile Info */}
                 <div className="flex flex-col sm:flex-row gap-5 items-start sm:items-center mb-6">
-                  <div className={`relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden shrink-0 border-2 ${leader.accentColor} shadow-md ring-4 ring-slate-100 dark:ring-slate-800`}>
+                  <div className="relative w-20 h-20 sm:w-22 sm:h-22 rounded-xl overflow-hidden shrink-0 border border-zinc-200 dark:border-zinc-700 shadow-sm">
                     <Image
                       src={leader.photo}
                       alt={leader.name}
@@ -79,37 +74,37 @@ export default function LeadershipMessages() {
                     />
                   </div>
                   <div>
-                    <h3 className="text-xl font-extrabold text-slate-900 dark:text-white font-bangla">
+                    <h3 className="text-xl font-bold text-zinc-950 dark:text-white font-bangla">
                       {leader.name}
                     </h3>
-                    <p className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5">
+                    <p className="text-xs text-blue-600 dark:text-blue-400 font-semibold mt-0.5">
                       {leader.designation}
                     </p>
-                    <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-1">
+                    <p className="text-[11px] text-zinc-400 mt-1">
                       কেওয়াটখালী উচ্চ বিদ্যালয়, ময়মনসিংহ
                     </p>
                   </div>
                 </div>
 
-                {/* Quote with accent border */}
-                <div className="pl-4 border-l-[3px] border-emerald-400/40 dark:border-emerald-600/30">
-                  <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed italic">
+                {/* Quote */}
+                <div className="pl-4 border-l-2 border-blue-500/40">
+                  <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed italic font-light">
                     &ldquo;{isBangla ? leader.quote_bn : leader.quote_en}&rdquo;
                   </p>
                 </div>
               </div>
 
-              {/* Footer */}
-              <div className="mt-7 pt-4 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between">
-                <span className="text-[11px] font-medium text-slate-400">
+              {/* Read More */}
+              <div className="mt-7 pt-4 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between">
+                <span className="text-[11px] font-medium text-zinc-400">
                   {isBangla ? leader.subtitle_bn : leader.subtitle_en}
                 </span>
                 <Link
                   href={leader.href}
-                  className="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 flex items-center gap-1 group/link"
+                  className="text-xs font-bold text-blue-600 dark:text-blue-400 hover:text-blue-500 flex items-center gap-1 group/link"
                 >
                   <span>{t.speeches.readMore}</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform duration-300" />
+                  <ArrowRight className="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform duration-200" />
                 </Link>
               </div>
             </div>

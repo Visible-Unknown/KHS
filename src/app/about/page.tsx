@@ -25,20 +25,20 @@ export default function AboutPage() {
     <div className="bg-[#fafaf8] dark:bg-slate-950 min-h-screen pb-20">
       {/* Page Banner */}
       <div className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-emerald-950 via-[#0a2e1c] to-slate-950" />
-        <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/[0.06] rounded-full blur-[100px]" />
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-emerald-500/[0.06] rounded-full blur-[80px]" />
+        <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-[#0f172a] to-slate-950" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-blue-600/[0.06] rounded-full blur-[100px]" />
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-blue-500/[0.06] rounded-full blur-[80px]" />
 
         <div className="relative z-10 text-white py-20 px-4">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <div className="max-w-3xl">
-              <span className="text-amber-400/90 text-xs font-bold uppercase tracking-[0.2em] bg-amber-400/[0.08] border border-amber-400/20 px-4 py-1.5 rounded-full">
+              <span className="text-cyan-400/90 text-xs font-bold uppercase tracking-[0.2em] bg-blue-500/[0.08] border border-cyan-400/20 px-4 py-1.5 rounded-full">
                 {isBangla ? "আমাদের ইতিহাস ও পরিচিতি" : "About Our Institution"}
               </span>
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mt-5 font-bangla tracking-tight">
                 {isBangla ? "ঐতিহ্য ও আধুনিক শিক্ষার সেতুবন্ধন" : "Heritage, Excellence & Educational Eminence"}
               </h1>
-              <p className="text-emerald-200/60 text-sm sm:text-base mt-3">
+              <p className="text-blue-200/60 text-sm sm:text-base mt-3">
                 {isBangla
                   ? "কেওয়াটখালী উচ্চ বিদ্যালয়, ময়মনসিংহ – ১৯৬৮ সাল থেকে নিরবচ্ছিন্ন জ্ঞান বিতরণের অনন্য প্রতিষ্ঠান"
                   : "Kewatlhali High School, Mymensingh – Nurturing generations since 1968"}
@@ -53,7 +53,7 @@ export default function AboutPage() {
         <section id="history" className="scroll-mt-24">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-5">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400 bg-emerald-100/80 dark:bg-emerald-950/60 px-3 py-1.5 rounded-full">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-700 dark:text-cyan-400 bg-blue-100/80 dark:bg-slate-950/60 px-3 py-1.5 rounded-full">
                 <BookOpen className="w-3.5 h-3.5" />
                 <span>{isBangla ? "ইতিহাস ও ঐতিহ্য" : "History & Heritage"}</span>
               </div>
@@ -92,7 +92,7 @@ export default function AboutPage() {
         <section id="mission" className="scroll-mt-24">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="bg-white dark:bg-slate-900/80 p-8 sm:p-10 rounded-3xl border border-slate-200/60 dark:border-slate-800/60 shadow-card space-y-5 hover:shadow-elevated transition-shadow duration-500">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-100/80 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-2xl bg-blue-100/80 dark:bg-slate-950/40 text-blue-700 dark:text-cyan-400 flex items-center justify-center">
                 <Target className="w-6 h-6" />
               </div>
               <h3 className="text-xl font-extrabold text-slate-900 dark:text-white font-bangla">
@@ -106,7 +106,7 @@ export default function AboutPage() {
             </div>
 
             <div className="bg-white dark:bg-slate-900/80 p-8 sm:p-10 rounded-3xl border border-slate-200/60 dark:border-slate-800/60 shadow-card space-y-5 hover:shadow-elevated transition-shadow duration-500">
-              <div className="w-12 h-12 rounded-2xl bg-amber-100/80 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-2xl bg-blue-100/80 dark:bg-cyan-950/40 text-cyan-700 dark:text-cyan-400 flex items-center justify-center">
                 <Compass className="w-6 h-6" />
               </div>
               <h3 className="text-xl font-extrabold text-slate-900 dark:text-white font-bangla">
@@ -125,7 +125,7 @@ export default function AboutPage() {
         <section id="glance" className="scroll-mt-24">
           <div className="bg-white dark:bg-slate-900/80 rounded-3xl p-6 sm:p-10 border border-slate-200/60 dark:border-slate-800/60 shadow-card">
             <h3 className="text-xl font-extrabold text-slate-900 dark:text-white font-bangla mb-7 flex items-center gap-3">
-              <Building className="w-5 h-5 text-emerald-600" />
+              <Building className="w-5 h-5 text-blue-600" />
               <span>{isBangla ? "এক নজরে বিদ্যালয়ের প্রাতিষ্ঠানিক তথ্য" : "Institutional Profile at a Glance"}</span>
             </h3>
 
@@ -154,16 +154,16 @@ export default function AboutPage() {
         {/* 4. Rules */}
         <section id="rules" className="scroll-mt-24">
           <div className="relative overflow-hidden rounded-3xl">
-            <div className="absolute inset-0 bg-gradient-to-br from-emerald-950 via-[#0a2e1c] to-slate-950" />
-            <div className="absolute top-0 right-0 w-72 h-72 bg-amber-500/[0.05] rounded-full blur-[80px]" />
+            <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-[#0f172a] to-slate-950" />
+            <div className="absolute top-0 right-0 w-72 h-72 bg-blue-600/[0.05] rounded-full blur-[80px]" />
 
             <div className="relative z-10 p-8 sm:p-12 text-white space-y-7">
-              <h3 className="text-xl sm:text-2xl font-extrabold font-bangla flex items-center gap-3 text-amber-300/90">
-                <ShieldCheck className="w-6 h-6 text-amber-400/80" />
+              <h3 className="text-xl sm:text-2xl font-extrabold font-bangla flex items-center gap-3 text-cyan-300/90">
+                <ShieldCheck className="w-6 h-6 text-cyan-400/80" />
                 <span>{isBangla ? "বিদ্যালয়ের নিয়মাবলী ও আচরণবিধি" : "Rules & Code of Conduct"}</span>
               </h3>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-emerald-100/80">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-blue-100/80">
                 {[
                   isBangla ? "প্রতিদিন সকাল ৯:৪৫ ঘটিকার মধ্যে নির্ধারিত ইউনিফর্ম পরিধান করে বিদ্যালয়ে উপস্থিত থাকা বাধ্যতামূলক।" : "Students must arrive at school in designated uniform by 9:45 AM daily.",
                   isBangla ? "জাতীয় সংগীত ও প্রাত্যহিক সমাবেশে সকল শিক্ষার্থীর সক্রিয় অংশগ্রহণ আবশ্যক।" : "Active participation in the daily assembly and National Anthem is mandatory.",
@@ -173,7 +173,7 @@ export default function AboutPage() {
                   isBangla ? "শিক্ষকমণ্ডলী, সহপাঠী ও কর্মচারীদের সাথে সর্বাবস্থায় মার্জিত ও বিনম্র আচরণ প্রদর্শনীয়।" : "Respectful and courteous conduct towards teachers, staff, and fellow students is strictly enforced."
                 ].map((rule, idx) => (
                   <div key={idx} className="flex items-start gap-3 bg-white/[0.04] p-4 rounded-xl border border-white/[0.06]">
-                    <CheckCircle2 className="w-4 h-4 text-amber-400/80 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-cyan-400/80 shrink-0 mt-0.5" />
                     <span>{rule}</span>
                   </div>
                 ))}

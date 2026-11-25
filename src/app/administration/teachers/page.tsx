@@ -42,16 +42,16 @@ export default function TeachersPage() {
   return (
     <div className="bg-slate-50 dark:bg-slate-900 min-h-screen pb-20">
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-emerald-950 via-emerald-900 to-slate-950 text-white py-14 px-4">
+      <div className="bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 text-white py-14 px-4">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="max-w-3xl">
-            <span className="text-amber-400 text-xs font-bold uppercase tracking-widest bg-amber-400/10 border border-amber-400/30 px-3 py-1 rounded-full">
+            <span className="text-cyan-400 text-xs font-bold uppercase tracking-widest bg-blue-500/10 border border-cyan-400/30 px-3 py-1 rounded-full">
               {isBangla ? "প্রশাসন ও শিক্ষকমণ্ডলী" : "Faculty & Administration"}
             </span>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mt-3 font-bangla tracking-tight">
               {isBangla ? "সম্মানিত শিক্ষকমণ্ডলীর তালিকা" : "Our Respected Educators"}
             </h1>
-            <p className="text-emerald-200/90 text-sm sm:text-base mt-2">
+            <p className="text-blue-200/90 text-sm sm:text-base mt-2">
               {isBangla
                 ? "অভিজ্ঞ, নিবেদিতপ্রাণ ও উচ্চশিক্ষিত শিক্ষকদের দিকনির্দেশনায় আমাদের শিক্ষার্থীরা আলোকিত হচ্ছে"
                 : "Meet our qualified and dedicated faculty guiding students toward greatness"}
@@ -70,7 +70,7 @@ export default function TeachersPage() {
                 onClick={() => setSelectedSubject(s.id)}
                 className={`px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition ${
                   selectedSubject === s.id
-                    ? "bg-emerald-800 text-white shadow-sm"
+                    ? "bg-blue-800 text-white shadow-sm"
                     : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700"
                 }`}
               >
@@ -86,7 +86,7 @@ export default function TeachersPage() {
               placeholder={isBangla ? "শিক্ষকের নাম বা বিষয় দিয়ে খুঁজুন..." : "Search teacher by name or subject..."}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600 text-slate-900 dark:text-slate-100"
+              className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 text-slate-900 dark:text-slate-100"
             />
           </div>
         </div>
@@ -107,19 +107,19 @@ export default function TeachersPage() {
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent flex items-end p-4">
-                    <span className="text-xs font-bold bg-emerald-800/90 text-emerald-100 px-2.5 py-1 rounded-md backdrop-blur-sm border border-emerald-600/40">
+                    <span className="text-xs font-bold bg-blue-800/90 text-blue-100 px-2.5 py-1 rounded-md backdrop-blur-sm border border-blue-600/40">
                       {isBangla ? teacher.designation_bn : teacher.designation_en}
                     </span>
                   </div>
                 </div>
 
                 <div className="p-5 space-y-2">
-                  <h3 className="font-extrabold text-lg text-slate-900 dark:text-white font-bangla group-hover:text-emerald-700 transition">
+                  <h3 className="font-extrabold text-lg text-slate-900 dark:text-white font-bangla group-hover:text-blue-700 transition">
                     {isBangla ? teacher.name_bn : teacher.name_en}
                   </h3>
 
-                  <div className="flex items-center gap-2 text-xs font-semibold text-emerald-800 dark:text-emerald-400">
-                    <BookOpen className="w-3.5 h-3.5 text-emerald-600" />
+                  <div className="flex items-center gap-2 text-xs font-semibold text-blue-800 dark:text-cyan-400">
+                    <BookOpen className="w-3.5 h-3.5 text-blue-600" />
                     <span>{isBangla ? teacher.subject_bn : teacher.subject_en}</span>
                   </div>
 

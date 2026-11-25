@@ -33,16 +33,16 @@ export default function NoticesPage() {
   return (
     <div className="bg-slate-50 dark:bg-slate-900 min-h-screen pb-20">
       {/* Banner */}
-      <div className="bg-gradient-to-r from-emerald-950 via-emerald-900 to-slate-950 text-white py-14 px-4">
+      <div className="bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 text-white py-14 px-4">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="max-w-3xl">
-            <span className="text-amber-400 text-xs font-bold uppercase tracking-widest bg-amber-400/10 border border-amber-400/30 px-3 py-1 rounded-full">
+            <span className="text-cyan-400 text-xs font-bold uppercase tracking-widest bg-blue-500/10 border border-cyan-400/30 px-3 py-1 rounded-full">
               {isBangla ? "অফিসিয়াল নোটিশ বোর্ড" : "Official Notice Board"}
             </span>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mt-3 font-bangla tracking-tight">
               {isBangla ? "বিজ্ঞপ্তি, সার্কুলার ও আদেশনামা" : "Notices, Circulars & Orders"}
             </h1>
-            <p className="text-emerald-200/90 text-sm sm:text-base mt-2">
+            <p className="text-blue-200/90 text-sm sm:text-base mt-2">
               {isBangla
                 ? "একাডেমিক পরীক্ষা, ভর্তি, ছুটির বিজ্ঞপ্তি ও প্রশাসনিক সকল হালনাগাদ তথ্য"
                 : "All authoritative announcements regarding academics, admissions and holidays"}
@@ -67,7 +67,7 @@ export default function NoticesPage() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition ${
                   activeTab === tab.id
-                    ? "bg-emerald-800 text-white shadow-sm"
+                    ? "bg-blue-800 text-white shadow-sm"
                     : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700"
                 }`}
               >
@@ -83,7 +83,7 @@ export default function NoticesPage() {
               placeholder={isBangla ? "নোটিশ খুঁজুন..." : "Search notices..."}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600 text-slate-900 dark:text-slate-100"
+              className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 text-slate-900 dark:text-slate-100"
             />
           </div>
         </div>
@@ -94,11 +94,11 @@ export default function NoticesPage() {
             filtered.map((notice) => (
               <div
                 key={notice.id}
-                className="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm hover:border-emerald-500/50 hover:shadow-md transition flex flex-col md:flex-row md:items-center justify-between gap-6"
+                className="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm hover:border-blue-500/50 hover:shadow-md transition flex flex-col md:flex-row md:items-center justify-between gap-6"
               >
                 <div className="flex items-start gap-4">
                   {/* Date badge */}
-                  <div className="shrink-0 w-16 h-16 rounded-2xl bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800 flex flex-col items-center justify-center text-emerald-950 dark:text-emerald-300">
+                  <div className="shrink-0 w-16 h-16 rounded-2xl bg-blue-50 dark:bg-slate-950 border border-blue-200 dark:border-blue-900 flex flex-col items-center justify-center text-zinc-950 dark:text-cyan-300">
                     <span className="text-xl font-black font-bangla leading-none">
                       {isBangla ? formatBanglaNumber(notice.date.split("-")[2]) : notice.date.split("-")[2]}
                     </span>
@@ -121,7 +121,7 @@ export default function NoticesPage() {
 
                     <Link
                       href={`/notices/${notice.id}`}
-                      className="text-lg font-extrabold text-slate-900 dark:text-white hover:text-emerald-700 font-bangla block transition"
+                      className="text-lg font-extrabold text-slate-900 dark:text-white hover:text-blue-700 font-bangla block transition"
                     >
                       {isBangla ? notice.title_bn : notice.title_en}
                     </Link>
@@ -135,7 +135,7 @@ export default function NoticesPage() {
                 <div className="flex items-center gap-2.5 shrink-0 self-end md:self-center">
                   <Link
                     href={`/notices/${notice.id}`}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-emerald-800 text-white hover:bg-emerald-900 transition shadow-sm"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-blue-800 text-white hover:bg-slate-900 transition shadow-sm"
                   >
                     <FileText className="w-3.5 h-3.5" />
                     <span>{isBangla ? "সম্পূর্ণ নোটিশ" : "Read Full"}</span>
@@ -153,7 +153,7 @@ export default function NoticesPage() {
             ))
           ) : (
             <div className="bg-white dark:bg-slate-800 rounded-3xl p-12 text-center text-slate-500 border">
-              <AlertCircle className="w-10 h-10 mx-auto text-amber-500 mb-2" />
+              <AlertCircle className="w-10 h-10 mx-auto text-cyan-500 mb-2" />
               <p>{isBangla ? "কোনো নোটিশ পাওয়া যায়নি।" : "No notices found."}</p>
             </div>
           )}

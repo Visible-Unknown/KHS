@@ -21,16 +21,16 @@ export default function SyllabusPage() {
 
   return (
     <div className="bg-slate-50 dark:bg-slate-900 min-h-screen pb-20">
-      <div className="bg-gradient-to-r from-emerald-950 via-emerald-900 to-slate-950 text-white py-14 px-4">
+      <div className="bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 text-white py-14 px-4">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="max-w-3xl">
-            <span className="text-amber-400 text-xs font-bold uppercase tracking-widest bg-amber-400/10 border border-amber-400/30 px-3 py-1 rounded-full">
+            <span className="text-cyan-400 text-xs font-bold uppercase tracking-widest bg-blue-500/10 border border-cyan-400/30 px-3 py-1 rounded-full">
               {isBangla ? "পাঠ্যক্রম ও সিলেবাস" : "Curriculum & Syllabus"}
             </span>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mt-3 font-bangla tracking-tight">
               {isBangla ? "শ্রেণিভিত্তিক পাঠ্যসূচি ও সিলেবাস" : "Classwise Academic Syllabus"}
             </h1>
-            <p className="text-emerald-200/90 text-sm sm:text-base mt-2">
+            <p className="text-blue-200/90 text-sm sm:text-base mt-2">
               {isBangla
                 ? "জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড (এনসিটিবি) নির্দেশিত নতুন পাঠ্যসূচির পিডিএফ ডাউনলোড করুন"
                 : "Official NCTB aligned academic curriculum and lesson plan downloads"}
@@ -47,7 +47,7 @@ export default function SyllabusPage() {
               onClick={() => setSelectedClass(c)}
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap ${
                 selectedClass === c
-                  ? "bg-emerald-800 text-white shadow"
+                  ? "bg-blue-800 text-white shadow"
                   : "bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300"
               }`}
             >
@@ -63,7 +63,7 @@ export default function SyllabusPage() {
               className="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col justify-between hover:shadow-md transition"
             >
               <div>
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 flex items-center justify-center mb-3">
+                <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-slate-950 text-blue-800 dark:text-cyan-300 flex items-center justify-center mb-3">
                   <FileText className="w-5 h-5" />
                 </div>
                 <h3 className="font-extrabold text-base text-slate-900 dark:text-white font-bangla mb-1">
@@ -77,7 +77,7 @@ export default function SyllabusPage() {
               <div className="pt-4 border-t border-slate-100 dark:border-slate-700 mt-4">
                 <button
                   onClick={() => alert(isBangla ? `${item.subject_bn} সিলেবাস ডাউনলোড হচ্ছে...` : `Downloading ${item.subject_en} syllabus...`)}
-                  className="w-full py-2 rounded-xl bg-slate-50 hover:bg-emerald-700 hover:text-white text-emerald-800 font-bold text-xs border border-slate-200 transition flex items-center justify-center gap-1.5"
+                  className="w-full py-2 rounded-xl bg-slate-50 hover:bg-blue-700 hover:text-white text-blue-800 font-bold text-xs border border-slate-200 transition flex items-center justify-center gap-1.5"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>{isBangla ? "পিডিএফ ডাউনলোড" : "Download PDF"}</span>

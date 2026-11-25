@@ -44,16 +44,16 @@ export default function ContactPage() {
 
   return (
     <div className="bg-slate-50 dark:bg-slate-900 min-h-screen pb-20">
-      <div className="bg-gradient-to-r from-emerald-950 via-emerald-900 to-slate-950 text-white py-14 px-4">
+      <div className="bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 text-white py-14 px-4">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="max-w-3xl">
-            <span className="text-amber-400 text-xs font-bold uppercase tracking-widest bg-amber-400/10 border border-amber-400/30 px-3 py-1 rounded-full">
+            <span className="text-cyan-400 text-xs font-bold uppercase tracking-widest bg-blue-500/10 border border-cyan-400/30 px-3 py-1 rounded-full">
               {isBangla ? "যোগাযোগ ও তথ্যসেবা" : "Contact & Support"}
             </span>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mt-3 font-bangla tracking-tight">
               {isBangla ? "আমাদের সাথে যোগাযোগ করুন" : "Get In Touch With Us"}
             </h1>
-            <p className="text-emerald-200/90 text-sm sm:text-base mt-2">
+            <p className="text-blue-200/90 text-sm sm:text-base mt-2">
               {isBangla
                 ? "ভর্তি, প্রাতিষ্ঠানিক তথ্য বা যেকোনো জিজ্ঞাসায় সরাসরি অফিস বা বার্তা পাঠান"
                 : "Reach our administrative office for admissions, inquiries, or feedback"}
@@ -73,7 +73,7 @@ export default function ContactPage() {
 
               <div className="space-y-4 text-sm text-slate-600 dark:text-slate-300">
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center shrink-0">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
@@ -95,7 +95,7 @@ export default function ContactPage() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-blue-100 text-cyan-800 flex items-center justify-center shrink-0">
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
@@ -194,16 +194,16 @@ export default function ContactPage() {
 
                 <button
                   type="submit"
-                  className="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-3 rounded-xl text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/20"
+                  className="w-full bg-blue-800 hover:bg-slate-900 text-white font-bold py-3 rounded-xl text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-blue-950/20"
                 >
                   <Send className="w-4 h-4" />
                   <span>{isBangla ? "বার্তা পাঠান" : "Submit Message"}</span>
                 </button>
               </form>
             ) : (
-              <div className="p-8 text-center bg-emerald-50 dark:bg-emerald-950/60 rounded-2xl border border-emerald-300 dark:border-emerald-800 space-y-3">
-                <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
-                <h3 className="font-extrabold text-base text-emerald-900 dark:text-emerald-200 font-bangla">
+              <div className="p-8 text-center bg-blue-50 dark:bg-slate-950/60 rounded-2xl border border-blue-300 dark:border-blue-900 space-y-3">
+                <CheckCircle2 className="w-12 h-12 text-blue-600 mx-auto" />
+                <h3 className="font-extrabold text-base text-slate-900 dark:text-blue-200 font-bangla">
                   {isBangla ? "আপনার বার্তা সফলভাবে প্রেরণ করা হয়েছে!" : "Your message has been sent successfully!"}
                 </h3>
                 <p className="text-xs text-slate-600 dark:text-slate-400">
@@ -213,7 +213,7 @@ export default function ContactPage() {
                 </p>
                 <button
                   onClick={() => setSubmitted(false)}
-                  className="mt-2 text-xs font-bold text-emerald-700 hover:underline"
+                  className="mt-2 text-xs font-bold text-blue-700 hover:underline"
                 >
                   {isBangla ? "আরেকটি বার্তা পাঠান" : "Send another message"}
                 </button>

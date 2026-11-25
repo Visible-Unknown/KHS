@@ -10,8 +10,7 @@ import {
   Award,
   Users2,
   Clock,
-  Sparkles,
-  Search
+  ArrowUpRight
 } from "lucide-react";
 
 export default function QuickAccess() {
@@ -22,11 +21,11 @@ export default function QuickAccess() {
       title_bn: "ক্লাস রুটিন",
       title_en: "Class Routine",
       desc_bn: "শ্রেণিভিত্তিক সময়সূচী",
-      desc_en: "Classwise Daily Timetable",
+      desc_en: "Daily Class Schedules",
       href: "/academic/routine",
       icon: Clock,
-      color: "from-blue-500 to-indigo-600",
-      iconBg: "bg-blue-50 dark:bg-blue-950/30",
+      color: "from-blue-600 to-indigo-600",
+      accent: "text-blue-600 dark:text-blue-400",
     },
     {
       title_bn: "পরীক্ষার রুটিন",
@@ -35,8 +34,8 @@ export default function QuickAccess() {
       desc_en: "Term & Final Schedules",
       href: "/academic/routine#exam",
       icon: Calendar,
-      color: "from-emerald-500 to-emerald-700",
-      iconBg: "bg-emerald-50 dark:bg-emerald-950/30",
+      color: "from-cyan-600 to-blue-600",
+      accent: "text-cyan-600 dark:text-cyan-400",
     },
     {
       title_bn: "অনলাইন রেজাল্ট",
@@ -45,8 +44,8 @@ export default function QuickAccess() {
       desc_en: "Search Marksheet by Roll",
       href: "/results",
       icon: FileCheck2,
-      color: "from-amber-500 to-amber-600",
-      iconBg: "bg-amber-50 dark:bg-amber-950/30",
+      color: "from-indigo-600 to-purple-600",
+      accent: "text-indigo-600 dark:text-indigo-400",
     },
     {
       title_bn: "সিলেবাস ও পাঠ্যক্রম",
@@ -55,8 +54,8 @@ export default function QuickAccess() {
       desc_en: "Download Curriculum PDF",
       href: "/academic/syllabus",
       icon: BookOpen,
-      color: "from-purple-500 to-purple-700",
-      iconBg: "bg-purple-50 dark:bg-purple-950/30",
+      color: "from-sky-600 to-cyan-600",
+      accent: "text-sky-600 dark:text-sky-400",
     },
     {
       title_bn: "অনলাইন ভর্তি আবেদন",
@@ -65,8 +64,8 @@ export default function QuickAccess() {
       desc_en: "Apply Online in 6 Steps",
       href: "/admission",
       icon: Award,
-      color: "from-rose-500 to-rose-700",
-      iconBg: "bg-rose-50 dark:bg-rose-950/30",
+      color: "from-blue-600 to-cyan-600",
+      accent: "text-blue-600 dark:text-blue-400",
     },
     {
       title_bn: "শিক্ষক তথ্য",
@@ -75,39 +74,39 @@ export default function QuickAccess() {
       desc_en: "Teachers & Staff Profiles",
       href: "/administration/teachers",
       icon: Users2,
-      color: "from-teal-500 to-teal-700",
-      iconBg: "bg-teal-50 dark:bg-teal-950/30",
+      color: "from-slate-700 to-zinc-900",
+      accent: "text-slate-600 dark:text-slate-400",
     },
   ];
 
   return (
-    <section className="relative z-30 -mt-14 sm:-mt-16 max-w-7xl mx-auto px-4 sm:px-6">
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+    <section className="relative z-30 -mt-16 sm:-mt-20 max-w-[1600px] mx-auto px-4 sm:px-8">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-4">
         {items.map((item, idx) => {
           const Icon = item.icon;
           return (
             <Link
               key={idx}
               href={item.href}
-              className="group bg-white dark:bg-slate-900/90 rounded-2xl p-4 sm:p-5 border border-slate-200/60 dark:border-slate-800/60 hover:border-emerald-400/40 dark:hover:border-emerald-500/30 transition-all duration-300 transform hover:-translate-y-2 flex flex-col justify-between shadow-[0_2px_8px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_16px_rgba(0,0,0,0.06),0_16px_40px_rgba(0,0,0,0.1)]"
+              className="group bg-white dark:bg-[#121217] rounded-2xl p-4 sm:p-5 border border-zinc-200/80 dark:border-zinc-800/80 hover:border-blue-500/40 dark:hover:border-blue-500/40 transition-all duration-300 transform hover:-translate-y-1.5 flex flex-col justify-between shadow-sm hover:shadow-xl"
             >
               <div>
                 <div
-                  className={`w-11 h-11 rounded-xl flex items-center justify-center mb-3.5 bg-gradient-to-br ${item.color} text-white shadow-md group-hover:scale-110 group-hover:shadow-lg transition-all duration-300`}
+                  className={`w-11 h-11 rounded-xl flex items-center justify-center mb-3 bg-gradient-to-br ${item.color} text-white shadow-md group-hover:scale-105 transition-transform duration-200`}
                 >
                   <Icon className="w-5 h-5" />
                 </div>
-                <h3 className="font-bold text-sm sm:text-base text-slate-800 dark:text-slate-100 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors duration-300 font-bangla">
+                <h3 className="font-bold text-sm sm:text-base text-zinc-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-200 font-bangla">
                   {isBangla ? item.title_bn : item.title_en}
                 </h3>
-                <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-1 line-clamp-1">
+                <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-1 line-clamp-1 font-medium">
                   {isBangla ? item.desc_bn : item.desc_en}
                 </p>
               </div>
 
-              <div className="mt-4 pt-2.5 border-t border-slate-100 dark:border-slate-800/60 flex items-center text-xs font-semibold text-emerald-600 dark:text-emerald-400 group-hover:text-emerald-700">
-                <span>{isBangla ? "প্রবেশ করুন" : "View Now"}</span>
-                <span className="ml-1 group-hover:translate-x-1 transition-transform duration-300">→</span>
+              <div className="mt-4 pt-2.5 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between text-xs font-semibold text-zinc-500 dark:text-zinc-400 group-hover:text-blue-600 dark:group-hover:text-blue-400">
+                <span>{isBangla ? "প্রবেশ করুন" : "Explore"}</span>
+                <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
               </div>
             </Link>
           );

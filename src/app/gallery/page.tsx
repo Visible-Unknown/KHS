@@ -16,16 +16,16 @@ export default function GalleryPage() {
 
   return (
     <div className="bg-slate-50 dark:bg-slate-900 min-h-screen pb-20">
-      <div className="bg-gradient-to-r from-emerald-950 via-emerald-900 to-slate-950 text-white py-14 px-4">
+      <div className="bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 text-white py-14 px-4">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="max-w-3xl">
-            <span className="text-amber-400 text-xs font-bold uppercase tracking-widest bg-amber-400/10 border border-amber-400/30 px-3 py-1 rounded-full">
+            <span className="text-cyan-400 text-xs font-bold uppercase tracking-widest bg-blue-500/10 border border-cyan-400/30 px-3 py-1 rounded-full">
               {isBangla ? "ফটোগ্রাফি ও স্মৃতিমালা" : "Visual Moments"}
             </span>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mt-3 font-bangla tracking-tight">
               {isBangla ? "ফটোগ্যালারি ও ভিডিও কর্নার" : "Photo & Video Gallery"}
             </h1>
-            <p className="text-emerald-200/90 text-sm sm:text-base mt-2">
+            <p className="text-blue-200/90 text-sm sm:text-base mt-2">
               {isBangla
                 ? "বার্ষিক ক্রীড়া, বিজ্ঞান মেলা, সাংস্কৃতিক অনুষ্ঠান ও সবুজ ক্যাম্পাসের স্থিরচিত্র"
                 : "Glimpses of athletics meets, science expositions, and cultural festivities"}
@@ -39,7 +39,7 @@ export default function GalleryPage() {
         <section className="space-y-6">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2">
-              <ImageIcon className="w-5 h-5 text-emerald-600" />
+              <ImageIcon className="w-5 h-5 text-blue-600" />
               <h2 className="text-2xl font-black text-slate-900 dark:text-white font-bangla">
                 {isBangla ? "স্থিরচিত্র অ্যালবাম" : "Photo Albums"}
               </h2>
@@ -58,7 +58,7 @@ export default function GalleryPage() {
                   onClick={() => setActiveCategory(c.id)}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap ${
                     activeCategory === c.id
-                      ? "bg-emerald-800 text-white shadow"
+                      ? "bg-blue-800 text-white shadow"
                       : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
                   }`}
                 >
@@ -82,7 +82,7 @@ export default function GalleryPage() {
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex flex-col justify-end p-5">
-                    <span className="text-[10px] font-mono text-emerald-300 mb-1">{photo.date}</span>
+                    <span className="text-[10px] font-mono text-cyan-300 mb-1">{photo.date}</span>
                     <h3 className="font-bold text-sm sm:text-base text-white font-bangla line-clamp-2">
                       {isBangla ? photo.title_bn : photo.title_en}
                     </h3>
