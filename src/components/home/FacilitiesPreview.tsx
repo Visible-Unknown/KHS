@@ -12,7 +12,7 @@ export default function FacilitiesPreview() {
 
   return (
     <section className="py-20 bg-[#faf9f6] dark:bg-[#09090b]">
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
           <div>
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 px-3 py-1 rounded-md mb-3 border border-blue-200/60 dark:border-blue-900/40">

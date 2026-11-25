@@ -42,7 +42,7 @@ export default function Footer() {
       {/* Background Dot Texture */}
       <div className="absolute inset-0 bg-dot-pattern opacity-40 pointer-events-none" />
 
-      <div className="relative z-10 max-w-[1600px] mx-auto px-4 sm:px-8">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-14 border-b border-zinc-800">
           {/* ── Col 1: Brand ── */}
           <div className="space-y-5">

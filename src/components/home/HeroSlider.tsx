@@ -94,7 +94,7 @@ export default function HeroSlider() {
       <div className="absolute inset-0 bg-grid-pattern opacity-15 pointer-events-none" />
 
       {/* Main Content */}
-      <div className="relative z-20 max-w-[1600px] mx-auto h-full px-4 sm:px-8 flex flex-col justify-center">
+      <div className="relative z-20 max-w-7xl mx-auto h-full px-4 sm:px-6 flex flex-col justify-center">
         <div className="max-w-3xl space-y-6">
           {/* Badge */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-400/20 text-cyan-300 text-xs sm:text-sm font-semibold backdrop-blur-xl shadow-sm">

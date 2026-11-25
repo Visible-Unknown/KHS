@@ -36,7 +36,7 @@ export default function LeadershipMessages() {
 
   return (
     <section className="py-20 bg-[#faf9f6] dark:bg-[#09090b] relative">
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {/* Section Header */}
         <div className="mb-12">
           <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 px-3 py-1 rounded-md mb-3 border border-blue-200/60 dark:border-blue-900/40">

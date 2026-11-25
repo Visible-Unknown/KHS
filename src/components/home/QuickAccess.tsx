@@ -80,7 +80,7 @@ export default function QuickAccess() {
   ];
 
   return (
-    <section className="relative z-30 -mt-16 sm:-mt-20 max-w-[1600px] mx-auto px-4 sm:px-8">
+    <section className="relative z-30 -mt-16 sm:-mt-20 max-w-7xl mx-auto px-4 sm:px-6">
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-4">
         {items.map((item, idx) => {
           const Icon = item.icon;

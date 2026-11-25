@@ -67,7 +67,7 @@ export default function Header() {
     <header className="w-full select-none z-50">
       {/* ═══ Sleek Top Bar ═══ */}
       <div className="bg-[#09090b] text-zinc-300 text-xs py-2 px-4 border-b border-zinc-800/80">
-        <div className="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-4 flex-wrap">
             <span className="flex items-center gap-2 font-mono text-[11px] font-semibold bg-zinc-900 px-2.5 py-1 rounded-md text-zinc-300 border border-zinc-800">
               <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
@@ -142,7 +142,7 @@ export default function Header() {
             : "bg-white dark:bg-[#09090b] border-zinc-200/60 dark:border-zinc-850"
         }`}
       >
-        <div className="max-w-[1600px] mx-auto px-4 sm:px-8 py-3.5 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
           {/* School Brand */}
           <Link href="/" className="flex items-center gap-3.5 group">
             <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-950 text-white flex items-center justify-center shadow-md shadow-blue-600/20 group-hover:scale-105 transition-all duration-300 border border-blue-400/20">
@@ -339,7 +339,7 @@ export default function Header() {
       {/* ═══ Sleek Breaking Notice Ticker ═══ */}
       {urgentNotice && (
         <div className="bg-[#0f172a] text-zinc-100 font-medium py-2 px-4 text-xs sm:text-sm border-b border-zinc-800">
-          <div className="max-w-[1600px] mx-auto w-full flex items-center gap-3">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 w-full flex items-center gap-3">
             <span className="flex items-center gap-1.5 font-bold uppercase tracking-wider text-[10px] bg-blue-600 text-white px-2.5 py-0.5 rounded-md shadow-sm whitespace-nowrap">
               <Bell className="w-3 h-3 animate-bounce" />
               {isBangla ? "জরুরি বিজ্ঞপ্তি" : "Breaking News"}

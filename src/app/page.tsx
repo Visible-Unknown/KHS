@@ -34,7 +34,7 @@ export default function Home() {
 
       {/* 6. Why Study Here (Modern Midnight Blue Section) */}
       <section className="py-24 bg-[#faf9f6] dark:bg-[#09090b]">
-        <div className="max-w-[1600px] mx-auto px-4 sm:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="bg-[#0f172a] rounded-3xl p-8 sm:p-14 text-white shadow-2xl relative overflow-hidden border border-slate-800">
             {/* Subtle Cyan Glow */}
             <div className="absolute right-0 top-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-[100px] pointer-events-none" />

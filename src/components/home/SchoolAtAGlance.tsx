@@ -58,7 +58,7 @@ export default function SchoolAtAGlance() {
       <div className="absolute top-0 right-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none" />
 
-      <div className="relative z-10 max-w-[1600px] mx-auto">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <span className="text-cyan-400 text-xs font-bold uppercase tracking-widest bg-cyan-500/10 border border-cyan-400/20 px-3.5 py-1.5 rounded-full">
             {isBangla ? "পরিসংখ্যান ও শ্রেষ্ঠত্ব" : "Institutional Metrics"}

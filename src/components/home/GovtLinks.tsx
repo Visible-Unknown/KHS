@@ -18,7 +18,7 @@ export default function GovtLinks() {
 
   return (
     <section className="py-14 bg-white dark:bg-[#09090b] border-t border-zinc-200/80 dark:border-zinc-800">
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex items-center gap-2 mb-6 justify-center">
           <Landmark className="w-4 h-4 text-blue-600" />
           <h3 className="text-sm sm:text-base font-bold text-zinc-800 dark:text-zinc-200 font-bangla text-center">
