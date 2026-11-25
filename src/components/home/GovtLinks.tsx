@@ -17,11 +17,13 @@ export default function GovtLinks() {
   ];
 
   return (
-    <section className="py-12 bg-slate-100 dark:bg-slate-900/90 border-t border-slate-200/80 dark:border-slate-800">
+    <section className="py-14 bg-white dark:bg-slate-950/60 border-t border-slate-200/40 dark:border-slate-800/40">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="flex items-center gap-2 mb-6 justify-center">
-          <Landmark className="w-5 h-5 text-emerald-700" />
-          <h3 className="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100 font-bangla text-center">
+        <div className="flex items-center gap-3 mb-7 justify-center">
+          <div className="w-8 h-8 rounded-lg bg-emerald-100/80 dark:bg-emerald-950/40 flex items-center justify-center">
+            <Landmark className="w-4 h-4 text-emerald-600" />
+          </div>
+          <h3 className="text-base sm:text-lg font-bold text-slate-700 dark:text-slate-200 font-bangla text-center">
             {t.govtPortals.title}
           </h3>
         </div>
@@ -33,12 +35,12 @@ export default function GovtLinks() {
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-white dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center justify-between group shadow-sm transition"
+              className="bg-[#fafaf8] dark:bg-slate-900/60 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 p-4 rounded-xl border border-slate-200/60 dark:border-slate-800/60 hover:border-emerald-400/40 dark:hover:border-emerald-600/30 flex items-center justify-between group transition-all duration-300 hover:-translate-y-0.5 shadow-[0_1px_3px_rgba(0,0,0,0.02)] hover:shadow-[0_4px_12px_rgba(0,0,0,0.05)] border-l-2 border-l-emerald-400/30 hover:border-l-emerald-500/60"
             >
-              <span className="text-xs font-semibold text-slate-700 dark:text-slate-200 group-hover:text-emerald-700 transition line-clamp-1">
+              <span className="text-xs font-semibold text-slate-600 dark:text-slate-300 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors duration-300 line-clamp-2 leading-relaxed">
                 {link.title}
               </span>
-              <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-600 shrink-0 ml-1" />
+              <ExternalLink className="w-3.5 h-3.5 text-slate-400/60 group-hover:text-emerald-500 group-hover:rotate-12 shrink-0 ml-2 transition-all duration-300" />
             </a>
           ))}
         </div>

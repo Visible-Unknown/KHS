@@ -4,16 +4,59 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
+/* ══════════════════════════════════════════
+   Design System — Kewatlhali High School
+   ProjonmoLab-tier Premium Aesthetic
+   ══════════════════════════════════════════ */
+
 :root {
-  --background: #f8fafc;
+  --background: #fafaf8;
   --foreground: #0f172a;
   --font-inter: 'Plus Jakarta Sans', sans-serif;
   --font-hind-siliguri: 'Hind Siliguri', sans-serif;
+
+  /* Primary Palette */
+  --primary: #0a4d2e;
+  --primary-light: #15803d;
+  --primary-dark: #071e13;
+  --primary-muted: #0a2e1c;
+
+  /* Gold / Accent */
+  --gold: #d4a017;
+  --gold-light: #f0c040;
+  --gold-muted: #b8860b;
+
+  /* Surfaces */
+  --surface: #ffffff;
+  --surface-raised: #fafaf8;
+  --surface-muted: #f5f5f3;
+  --border: rgba(0, 0, 0, 0.06);
+  --border-hover: rgba(0, 0, 0, 0.12);
 }
 
 .dark {
-  --background: #09121a;
+  --background: #0a0f14;
   --foreground: #f1f5f9;
+  --surface: #0f1419;
+  --surface-raised: #141a21;
+  --surface-muted: #1a222b;
+  --border: rgba(255, 255, 255, 0.06);
+  --border-hover: rgba(255, 255, 255, 0.12);
+}
+
+/* ── Base Styles ── */
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background-color: rgba(10, 77, 46, 0.2);
+  color: #0a4d2e;
+}
+
+.dark ::selection {
+  background-color: rgba(212, 160, 23, 0.25);
+  color: #f0c040;
 }
 
 body {
@@ -21,46 +64,160 @@ body {
   background: var(--background);
   font-family: var(--font-inter);
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .font-bangla {
   font-family: var(--font-hind-siliguri);
 }
 
-/* Custom Glassmorphism & Visual Polish like ProjonmoLab */
+/* ── Glassmorphism Panels ── */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(226, 232, 240, 0.8);
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  border: 1px solid rgba(255, 255, 255, 0.4);
 }
 
 .dark .glass-panel {
-  background: rgba(15, 23, 42, 0.85);
-  border: 1px solid rgba(51, 65, 85, 0.6);
+  background: rgba(15, 20, 25, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-dark {
+  background: rgba(10, 15, 20, 0.6);
+  backdrop-filter: blur(16px) saturate(1.1);
+  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+  border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .glass-emerald {
-  background: linear-gradient(135deg, rgba(15, 81, 50, 0.95), rgba(10, 58, 36, 0.98));
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(135deg, rgba(10, 77, 46, 0.92), rgba(7, 30, 19, 0.96));
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+/* ── Hero Mesh Background ── */
 .hero-mesh {
-  background-color: #0d3b25;
-  background-image: 
-    radial-gradient(at 0% 0%, rgba(21, 128, 61, 0.4) 0px, transparent 50%),
-    radial-gradient(at 100% 0%, rgba(217, 119, 6, 0.25) 0px, transparent 50%),
-    radial-gradient(at 50% 100%, rgba(15, 81, 50, 0.6) 0px, transparent 50%);
+  background-color: #071510;
+  background-image:
+    radial-gradient(at 10% 20%, rgba(21, 128, 61, 0.25) 0px, transparent 50%),
+    radial-gradient(at 90% 10%, rgba(212, 160, 23, 0.12) 0px, transparent 50%),
+    radial-gradient(at 50% 90%, rgba(10, 77, 46, 0.3) 0px, transparent 50%);
 }
 
+/* ── Gradient Text ── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Card Hover Glow ── */
+.card-glow {
+  transition: box-shadow 0.4s ease, border-color 0.4s ease, transform 0.4s ease;
+}
+
+.card-glow:hover {
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.05),
+    0 10px 15px -3px rgba(0, 0, 0, 0.08),
+    0 0 0 1px rgba(10, 77, 46, 0.08);
+}
+
+/* ── Academic Badge ── */
 .academic-badge {
-  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-  border: 1px solid #f59e0b;
+  background: linear-gradient(135deg, #fef9e7 0%, #fde68a 100%);
+  border: 1px solid #f0c040;
   color: #92400e;
 }
 
-/* Print styles for official marksheets and receipts */
+/* ── Focus Ring ── */
+.focus-ring:focus-visible {
+  outline: 2px solid rgba(10, 77, 46, 0.5);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* ── Animated Gradient ── */
+.animated-gradient {
+  background-size: 200% 200%;
+  animation: gradientShift 8s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ── Skeleton Loader ── */
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-muted) 25%, var(--surface-raised) 50%, var(--surface-muted) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 100px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ── Section Divider ── */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--border), transparent);
+}
+
+/* ── Button Glow ── */
+.btn-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.15), transparent 70%);
+}
+
+.btn-glow:hover::after {
+  opacity: 1;
+}
+
+/* ── Print Styles ── */
 @media print {
   body {
     background: #ffffff !important;

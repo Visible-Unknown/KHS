@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 import { ArrowRight, Award, Bell, CheckCircle2, ChevronLeft, ChevronRight, FileCheck, Sparkles } from "lucide-react";
@@ -50,51 +50,69 @@ const slides = [
 export default function HeroSlider() {
   const { isBangla } = useLanguage();
   const [current, setCurrent] = useState(0);
+  const [isTransitioning, setIsTransitioning] = useState(false);
+
+  const goTo = useCallback((idx: number) => {
+    if (isTransitioning) return;
+    setIsTransitioning(true);
+    setCurrent(idx);
+    setTimeout(() => setIsTransitioning(false), 800);
+  }, [isTransitioning]);
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % slides.length);
-    }, 6500);
+      goTo((current + 1) % slides.length);
+    }, 7000);
     return () => clearInterval(timer);
-  }, []);
+  }, [current, goTo]);
 
   const slide = slides[current];
 
   return (
-    <div className="relative w-full h-[520px] sm:h-[580px] lg:h-[620px] overflow-hidden bg-slate-950">
-      {/* Background with Dark Overlay & Mesh */}
-      <div
-        className="absolute inset-0 bg-cover bg-center transition-all duration-1000 transform scale-105"
-        style={{ backgroundImage: `url(${slide.bgImage})` }}
-      >
-        <div className="absolute inset-0 bg-gradient-to-r from-emerald-950/95 via-slate-950/85 to-slate-900/70" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-500/10 via-transparent to-transparent" />
-      </div>
+    <div className="relative w-full h-[540px] sm:h-[600px] lg:h-[650px] overflow-hidden bg-slate-950">
+      {/* Background Images with Ken Burns */}
+      {slides.map((s, i) => (
+        <div
+          key={s.id}
+          className={`absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ${
+            i === current ? "opacity-100" : "opacity-0"
+          }`}
+          style={{
+            backgroundImage: `url(${s.bgImage})`,
+            animation: i === current ? "kenBurns 12s ease-out forwards" : "none",
+          }}
+        />
+      ))}
 
-      {/* Content Container */}
+      {/* Multi-layer Gradient Overlay */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#041a0e]/95 via-slate-950/80 to-slate-900/60" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(217,160,23,0.08),transparent_60%)]" />
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#fafaf8] dark:from-slate-950 to-transparent" />
+
+      {/* Content */}
       <div className="relative z-20 max-w-7xl mx-auto h-full px-4 sm:px-6 flex flex-col justify-center">
-        <div className="max-w-3xl space-y-5 animate-in fade-in duration-500">
+        <div className="max-w-3xl space-y-6">
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-900/80 border border-emerald-500/40 text-amber-300 text-xs sm:text-sm font-semibold backdrop-blur-md shadow-lg">
-            <Sparkles className="w-4 h-4 text-amber-400" />
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.07] border border-white/[0.12] text-amber-300/90 text-xs sm:text-sm font-semibold backdrop-blur-xl shadow-lg shadow-black/10">
+            <Sparkles className="w-4 h-4 text-amber-400/80" />
             <span>{isBangla ? slide.badge_bn : slide.badge_en}</span>
           </div>
 
           {/* Title */}
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight font-bangla drop-shadow-md">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] font-extrabold text-white tracking-tight leading-[1.15] font-bangla" style={{ textShadow: "0 2px 20px rgba(0,0,0,0.3)" }}>
             {isBangla ? slide.title_bn : slide.title_en}
           </h2>
 
           {/* Subtitle */}
-          <p className="text-slate-200 text-base sm:text-lg md:text-xl font-normal leading-relaxed max-w-2xl drop-shadow">
+          <p className="text-slate-300/90 text-base sm:text-lg md:text-xl font-normal leading-relaxed max-w-2xl">
             {isBangla ? slide.subtitle_bn : slide.subtitle_en}
           </p>
 
           {/* CTA Buttons */}
-          <div className="flex flex-wrap items-center gap-3 pt-4">
+          <div className="flex flex-wrap items-center gap-3 pt-2">
             <Link
               href={slide.ctaLink}
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-bold px-6 py-3.5 rounded-xl shadow-lg shadow-amber-500/25 transition-all transform hover:-translate-y-0.5 text-sm sm:text-base"
+              className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold px-7 py-3.5 rounded-xl shadow-lg shadow-amber-500/20 hover:shadow-amber-500/35 transition-all duration-300 hover:-translate-y-0.5 text-sm sm:text-base"
             >
               <span>{isBangla ? slide.ctaText_bn : slide.ctaText_en}</span>
               <ArrowRight className="w-4 h-4" />
@@ -102,53 +120,60 @@ export default function HeroSlider() {
 
             <Link
               href="/notices"
-              className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-5 py-3.5 rounded-xl border border-white/20 backdrop-blur-md transition text-sm sm:text-base"
+              className="inline-flex items-center gap-2 bg-white/[0.08] hover:bg-white/[0.14] text-white font-semibold px-6 py-3.5 rounded-xl border border-white/[0.12] hover:border-white/[0.2] backdrop-blur-xl transition-all duration-300 text-sm sm:text-base"
             >
-              <Bell className="w-4 h-4 text-emerald-400" />
+              <Bell className="w-4 h-4 text-emerald-400/80" />
               <span>{isBangla ? "সর্বশেষ নোটিশ" : "Notice Board"}</span>
             </Link>
 
             <Link
               href="/results"
-              className="inline-flex items-center gap-2 bg-emerald-800/60 hover:bg-emerald-800 text-emerald-100 font-semibold px-5 py-3.5 rounded-xl border border-emerald-600/40 backdrop-blur-md transition text-sm sm:text-base"
+              className="inline-flex items-center gap-2 bg-emerald-800/40 hover:bg-emerald-800/60 text-emerald-100 font-semibold px-6 py-3.5 rounded-xl border border-emerald-600/20 hover:border-emerald-600/35 backdrop-blur-xl transition-all duration-300 text-sm sm:text-base"
             >
-              <FileCheck className="w-4 h-4 text-amber-300" />
+              <FileCheck className="w-4 h-4 text-amber-300/80" />
               <span>{isBangla ? "ফলাফল সন্ধান" : "Search Results"}</span>
             </Link>
           </div>
         </div>
       </div>
 
-      {/* Navigation Arrows */}
+      {/* Nav Arrows */}
       <button
-        onClick={() => setCurrent((prev) => (prev - 1 + slides.length) % slides.length)}
-        className="absolute left-4 top-1/2 -translate-y-1/2 z-30 p-2.5 rounded-full bg-black/40 hover:bg-black/60 text-white/80 hover:text-white border border-white/10 transition backdrop-blur-sm hidden sm:block"
+        onClick={() => goTo((current - 1 + slides.length) % slides.length)}
+        className="absolute left-5 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-white/70 hover:text-white border border-white/[0.1] hover:border-white/[0.2] transition-all duration-300 backdrop-blur-sm hidden sm:flex items-center justify-center"
         aria-label="Previous Slide"
       >
         <ChevronLeft className="w-5 h-5" />
       </button>
-
       <button
-        onClick={() => setCurrent((prev) => (prev + 1) % slides.length)}
-        className="absolute right-4 top-1/2 -translate-y-1/2 z-30 p-2.5 rounded-full bg-black/40 hover:bg-black/60 text-white/80 hover:text-white border border-white/10 transition backdrop-blur-sm hidden sm:block"
+        onClick={() => goTo((current + 1) % slides.length)}
+        className="absolute right-5 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-white/70 hover:text-white border border-white/[0.1] hover:border-white/[0.2] transition-all duration-300 backdrop-blur-sm hidden sm:flex items-center justify-center"
         aria-label="Next Slide"
       >
         <ChevronRight className="w-5 h-5" />
       </button>
 
-      {/* Dots Indicator */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2">
+      {/* Dots */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2.5">
         {slides.map((_, i) => (
           <button
             key={i}
-            onClick={() => setCurrent(i)}
-            className={`h-2.5 rounded-full transition-all duration-300 ${
-              i === current ? "w-8 bg-amber-400" : "w-2.5 bg-white/40 hover:bg-white/70"
+            onClick={() => goTo(i)}
+            className={`h-2.5 rounded-full transition-all duration-500 ${
+              i === current ? "w-9 bg-amber-400 shadow-sm shadow-amber-400/40" : "w-2.5 bg-white/30 hover:bg-white/50"
             }`}
             aria-label={`Go to slide ${i + 1}`}
           />
         ))}
       </div>
+
+      {/* Ken Burns keyframe */}
+      <style jsx>{`
+        @keyframes kenBurns {
+          0% { transform: scale(1); }
+          100% { transform: scale(1.08); }
+        }
+      `}</style>
     </div>
   );
 }
