@@ -17,28 +17,28 @@ export default function GovtLinks() {
   ];
 
   return (
-    <section className="py-14 bg-white dark:bg-[#09090b] border-t border-zinc-200/80 dark:border-zinc-800">
+    <section className="py-14 bg-white dark:bg-[#09090b] border-t border-black/[0.06] dark:border-white/[0.08]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex items-center gap-2 mb-6 justify-center">
-          <Landmark className="w-4 h-4 text-blue-600" />
-          <h3 className="text-sm sm:text-base font-bold text-zinc-800 dark:text-zinc-200 font-bangla text-center">
+          <Landmark className="w-4 h-4 text-zinc-500" />
+          <h3 className="text-xs sm:text-sm font-bold text-zinc-700 dark:text-zinc-300 font-bangla text-center uppercase tracking-wider">
             {t.govtPortals.title}
           </h3>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
           {links.map((link, idx) => (
             <a
               key={idx}
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-zinc-50 dark:bg-zinc-900 hover:bg-blue-50 dark:hover:bg-blue-950/40 p-3.5 rounded-xl border border-zinc-200/80 dark:border-zinc-800 flex items-center justify-between group shadow-sm transition-all duration-200"
+              className="bg-[#faf9f6] dark:bg-zinc-900/90 hover:bg-white dark:hover:bg-zinc-800 p-3 sm:p-3.5 rounded-xl border border-black/[0.06] dark:border-white/[0.08] hover:border-black/20 dark:hover:border-white/20 flex items-center justify-between group shadow-sm transition-all duration-200"
             >
               <span className="text-xs font-semibold text-zinc-700 dark:text-zinc-300 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-1">
                 {link.title}
               </span>
-              <ExternalLink className="w-3.5 h-3.5 text-zinc-400 group-hover:text-blue-500 shrink-0 ml-1 transition-colors" />
+              <ExternalLink className="w-3 h-3 text-zinc-400 group-hover:text-blue-500 shrink-0 ml-1 transition-colors" />
             </a>
           ))}
         </div>

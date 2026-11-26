@@ -11,46 +11,46 @@ export default function SchoolAtAGlance() {
 
   const stats = [
     {
+      num: "01",
       value: SCHOOL_INFO.stats.students,
       suffix: "+",
       label: t.glance.students,
       icon: Users,
-      gradient: "from-blue-500 to-cyan-500",
     },
     {
+      num: "02",
       value: SCHOOL_INFO.stats.teachers,
       suffix: "+",
       label: t.glance.teachers,
       icon: GraduationCap,
-      gradient: "from-indigo-500 to-blue-500",
     },
     {
+      num: "03",
       value: `${SCHOOL_INFO.stats.passRate}%`,
       suffix: "",
       label: t.glance.passRate,
       icon: CheckCircle2,
-      gradient: "from-cyan-400 to-teal-400",
     },
     {
+      num: "04",
       value: SCHOOL_INFO.stats.gpa5LastYear,
       suffix: " জন",
       suffix_en: " Students",
       label: t.glance.gpa5,
       icon: Award,
-      gradient: "from-sky-400 to-blue-500",
     },
     {
+      num: "05",
       value: SCHOOL_INFO.stats.campusAcres,
       suffix: " একর",
       suffix_en: " Acres",
       label: t.glance.campus,
       icon: Trees,
-      gradient: "from-slate-400 to-zinc-200",
     },
   ];
 
   return (
-    <section className="py-28 px-4 sm:px-8 bg-[#09090b] text-white relative overflow-hidden">
+    <section className="py-24 px-4 sm:px-6 bg-[#09090b] text-white relative overflow-hidden">
       {/* ProjonmoLab Radial Dot Texture */}
       <div className="absolute inset-0 bg-dot-pattern opacity-30 pointer-events-none" />
 
@@ -60,20 +60,20 @@ export default function SchoolAtAGlance() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-cyan-400 text-xs font-bold uppercase tracking-widest bg-cyan-500/10 border border-cyan-400/20 px-3.5 py-1.5 rounded-full">
+          <span className="text-cyan-400 text-[11px] font-bold uppercase tracking-[0.2em] bg-cyan-500/10 border border-cyan-400/20 px-3.5 py-1.5 rounded-full">
             {isBangla ? "পরিসংখ্যান ও শ্রেষ্ঠত্ব" : "Institutional Metrics"}
           </span>
-          <h2 className="text-3xl sm:text-5xl font-black mt-4 font-bangla text-white tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-black mt-4 font-bangla text-white tracking-tight">
             {t.glance.title}
           </h2>
-          <p className="text-zinc-400 text-sm mt-3 font-light">
+          <p className="text-zinc-400 text-xs sm:text-sm mt-2.5 font-light">
             {isBangla
               ? "১৯৬৮ সাল থেকে শিক্ষার্থীদের সামগ্রিক বিকাশ ও উজ্জ্বল ভবিষ্যৎ বিনির্মাণে আমাদের নিরবচ্ছিন্ন অর্জন"
               : "Decades of relentless dedication in shaping visionary minds since 1968"}
           </p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4">
           {stats.map((stat, i) => {
             const Icon = stat.icon;
             const displayValue = isBangla
@@ -83,15 +83,20 @@ export default function SchoolAtAGlance() {
             return (
               <div
                 key={i}
-                className="bg-[#121217] hover:bg-[#18181f] p-7 rounded-2xl border border-zinc-800 text-center transition-all duration-300 transform hover:-translate-y-1.5 group hover:border-zinc-700 shadow-lg"
+                className="bg-[#121217] hover:bg-[#18181f] p-6 rounded-2xl border border-white/[0.08] text-center transition-all duration-300 transform hover:-translate-y-1.5 group hover:border-white/20 shadow-lg relative overflow-hidden"
               >
-                <div className="w-12 h-12 mx-auto rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-blue-400 mb-5 group-hover:scale-110 transition-transform">
-                  <Icon className="w-6 h-6 text-cyan-300" />
+                {/* Micro Index Watermark */}
+                <span className="font-mono font-bold text-xs opacity-20 absolute top-3 right-3 text-zinc-500">
+                  {stat.num}
+                </span>
+
+                <div className="w-10 h-10 mx-auto rounded-xl bg-zinc-900 border border-white/10 flex items-center justify-center text-cyan-300 mb-4 group-hover:scale-110 transition-transform">
+                  <Icon className="w-5 h-5 text-blue-400" />
                 </div>
-                <div className={`text-2xl sm:text-4xl font-black font-bangla tracking-tight bg-gradient-to-r ${stat.gradient} bg-clip-text text-transparent`}>
+                <div className="text-2xl sm:text-3xl font-black font-bangla tracking-tight text-white">
                   {displayValue}
                 </div>
-                <div className="text-xs sm:text-sm text-zinc-400 font-medium mt-2">
+                <div className="text-[11px] text-zinc-400 font-medium mt-1.5 uppercase tracking-wider">
                   {stat.label}
                 </div>
               </div>

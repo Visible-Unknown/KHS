@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
-import { ArrowRight, Bell, ChevronLeft, ChevronRight, FileCheck, Sparkles, ArrowUpRight } from "lucide-react";
+import { ArrowRight, Bell, ChevronLeft, ChevronRight, FileCheck, Sparkles } from "lucide-react";
 
 const slides = [
   {
@@ -56,7 +56,7 @@ export default function HeroSlider() {
     if (isTransitioning) return;
     setIsTransitioning(true);
     setCurrent(idx);
-    setTimeout(() => setIsTransitioning(false), 800);
+    setTimeout(() => setIsTransitioning(false), 700);
   }, [isTransitioning]);
 
   useEffect(() => {
@@ -69,7 +69,7 @@ export default function HeroSlider() {
   const slide = slides[current];
 
   return (
-    <div className="relative w-full h-[560px] sm:h-[620px] lg:h-[680px] overflow-hidden bg-[#09090b]">
+    <div className="relative w-full h-[540px] sm:h-[600px] lg:h-[640px] overflow-hidden bg-[#09090b]">
       {/* Background Slides with Slow Zoom */}
       {slides.map((s, i) => (
         <div
@@ -84,11 +84,11 @@ export default function HeroSlider() {
         />
       ))}
 
-      {/* Modern High-Tech Gradient Overlays (Replacing Green/Yellow) */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#09090b] via-[#09090b]/80 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#09090b] via-transparent to-black/30" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.15),transparent_60%)]" />
-      <div className="absolute bottom-0 left-0 right-0 h-28 bg-gradient-to-t from-[#fafafa] dark:from-[#09090b] to-transparent pointer-events-none" />
+      {/* Modern High-Impact Overlays */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#09090b] via-[#09090b]/85 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#09090b] via-transparent to-black/40" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.18),transparent_60%)] pointer-events-none" />
+      <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#faf9f6] dark:from-[#09090b] to-transparent pointer-events-none" />
 
       {/* Grid Pattern Overlay */}
       <div className="absolute inset-0 bg-grid-pattern opacity-15 pointer-events-none" />
@@ -96,75 +96,75 @@ export default function HeroSlider() {
       {/* Main Content */}
       <div className="relative z-20 max-w-7xl mx-auto h-full px-4 sm:px-6 flex flex-col justify-center">
         <div className="max-w-3xl space-y-6">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-400/20 text-cyan-300 text-xs sm:text-sm font-semibold backdrop-blur-xl shadow-sm">
-            <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+          {/* Status Badge */}
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.08] border border-white/10 text-cyan-300 text-xs font-semibold backdrop-blur-xl shadow-sm">
+            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
             <span>{isBangla ? slide.badge_bn : slide.badge_en}</span>
           </div>
 
-          {/* Heading */}
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1] font-bangla">
+          {/* Headline */}
+          <h2 className="text-3xl sm:text-5xl lg:text-[3.5rem] font-black text-white tracking-tight leading-[1.1] font-bangla">
             {isBangla ? slide.title_bn : slide.title_en}
           </h2>
 
           {/* Subtitle */}
-          <p className="text-zinc-300 text-base sm:text-lg lg:text-xl font-normal leading-relaxed max-w-2xl font-sans">
+          <p className="text-zinc-300 text-sm sm:text-base lg:text-lg font-normal leading-relaxed max-w-2xl font-sans">
             {isBangla ? slide.subtitle_bn : slide.subtitle_en}
           </p>
 
-          {/* Buttons */}
-          <div className="flex flex-wrap items-center gap-3.5 pt-2">
+          {/* High-Impact Studio Buttons */}
+          <div className="flex flex-wrap items-center gap-3 pt-2">
             <Link
               href={slide.ctaLink}
-              className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold px-7 py-3.5 rounded-xl shadow-xl shadow-blue-600/30 hover:shadow-blue-600/50 transition-all duration-300 hover:scale-[1.03] active:scale-[0.98] text-sm sm:text-base border border-blue-400/30"
+              className="inline-flex items-center gap-2 bg-white text-zinc-950 hover:bg-zinc-100 font-bold px-6 py-3 rounded-xl shadow-lg transition-all duration-200 hover:scale-[1.02] active:scale-95 text-xs sm:text-sm border border-white/20"
             >
               <span>{isBangla ? slide.ctaText_bn : slide.ctaText_en}</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 text-zinc-950" />
             </Link>
 
             <Link
               href="/notices"
-              className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-3.5 rounded-xl border border-white/15 backdrop-blur-xl transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] text-sm sm:text-base"
+              className="inline-flex items-center gap-2 bg-white/[0.08] hover:bg-white/[0.14] text-white font-semibold px-5 py-3 rounded-xl border border-white/15 backdrop-blur-xl transition-all duration-200 hover:scale-[1.02] active:scale-95 text-xs sm:text-sm"
             >
-              <Bell className="w-4 h-4 text-cyan-300" />
+              <Bell className="w-3.5 h-3.5 text-cyan-300" />
               <span>{isBangla ? "সর্বশেষ নোটিশ" : "Notice Board"}</span>
             </Link>
 
             <Link
               href="/results"
-              className="inline-flex items-center gap-2 bg-zinc-900/80 hover:bg-zinc-800 text-zinc-200 hover:text-white font-semibold px-6 py-3.5 rounded-xl border border-zinc-700/80 backdrop-blur-xl transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] text-sm sm:text-base"
+              className="inline-flex items-center gap-2 bg-zinc-900/80 hover:bg-zinc-800 text-zinc-300 hover:text-white font-semibold px-5 py-3 rounded-xl border border-zinc-700/80 backdrop-blur-xl transition-all duration-200 hover:scale-[1.02] active:scale-95 text-xs sm:text-sm"
             >
-              <FileCheck className="w-4 h-4 text-blue-400" />
+              <FileCheck className="w-3.5 h-3.5 text-blue-400" />
               <span>{isBangla ? "ফলাফল সন্ধান" : "Search Results"}</span>
             </Link>
           </div>
         </div>
       </div>
 
-      {/* Nav Controls */}
+      {/* Nav Arrows */}
       <button
         onClick={() => goTo((current - 1 + slides.length) % slides.length)}
-        className="absolute left-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-zinc-900/60 hover:bg-zinc-900 text-zinc-300 hover:text-white border border-zinc-700/60 transition-all duration-200 backdrop-blur-md hidden sm:flex items-center justify-center hover:scale-105"
+        className="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-zinc-900/70 hover:bg-zinc-900 text-zinc-300 hover:text-white border border-zinc-700/60 transition-all duration-200 backdrop-blur-md hidden sm:flex items-center justify-center hover:scale-105"
         aria-label="Previous Slide"
       >
         <ChevronLeft className="w-5 h-5" />
       </button>
       <button
         onClick={() => goTo((current + 1) % slides.length)}
-        className="absolute right-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-zinc-900/60 hover:bg-zinc-900 text-zinc-300 hover:text-white border border-zinc-700/60 transition-all duration-200 backdrop-blur-md hidden sm:flex items-center justify-center hover:scale-105"
+        className="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-zinc-900/70 hover:bg-zinc-900 text-zinc-300 hover:text-white border border-zinc-700/60 transition-all duration-200 backdrop-blur-md hidden sm:flex items-center justify-center hover:scale-105"
         aria-label="Next Slide"
       >
         <ChevronRight className="w-5 h-5" />
       </button>
 
       {/* Dots Indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2">
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2">
         {slides.map((_, i) => (
           <button
             key={i}
             onClick={() => goTo(i)}
-            className={`h-2 rounded-full transition-all duration-300 ${
-              i === current ? "w-8 bg-blue-500 shadow-sm shadow-blue-500/50" : "w-2 bg-white/30 hover:bg-white/60"
+            className={`h-1.5 rounded-full transition-all duration-300 ${
+              i === current ? "w-7 bg-white shadow-sm" : "w-2 bg-white/30 hover:bg-white/60"
             }`}
             aria-label={`Go to slide ${i + 1}`}
           />

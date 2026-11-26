@@ -20,54 +20,54 @@ export default function Home() {
       {/* 1. Hero Slider */}
       <HeroSlider />
 
-      {/* 2. Quick Access Tiles */}
+      {/* 2. Quick Access Tiles (with ProjonmoLab-style Watermarks) */}
       <QuickAccess />
 
-      {/* 3. Leadership Messages */}
+      {/* 3. Leadership Messages (Editorial Magazine Layout) */}
       <LeadershipMessages />
 
-      {/* 4. Notice Board Preview */}
+      {/* 4. Notice Board Preview (Clean studio-finish) */}
       <NoticeSection />
 
       {/* 5. School at a Glance Metric Counters */}
       <SchoolAtAGlance />
 
-      {/* 6. Why Study Here (Modern Midnight Blue Section) */}
-      <section className="py-24 bg-[#faf9f6] dark:bg-[#09090b]">
+      {/* 6. Why Study Here (Studio Dark Showcase) */}
+      <section className="py-20 bg-[#faf9f6] dark:bg-[#09090b]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="bg-[#0f172a] rounded-3xl p-8 sm:p-14 text-white shadow-2xl relative overflow-hidden border border-slate-800">
-            {/* Subtle Cyan Glow */}
-            <div className="absolute right-0 top-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-[100px] pointer-events-none" />
-            <div className="absolute left-0 bottom-0 w-96 h-96 bg-blue-600/10 rounded-full blur-[100px] pointer-events-none" />
+          <div className="bg-[#0f172a] rounded-3xl p-8 sm:p-12 text-white shadow-2xl relative overflow-hidden border border-white/10">
+            {/* Subtle Ambient Glows */}
+            <div className="absolute right-0 top-0 w-80 h-80 bg-cyan-500/10 rounded-full blur-[80px] pointer-events-none" />
+            <div className="absolute left-0 bottom-0 w-80 h-80 bg-blue-600/10 rounded-full blur-[80px] pointer-events-none" />
 
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
               <div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-cyan-300 bg-cyan-500/10 border border-cyan-400/20 px-3 py-1 rounded-full mb-4">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-cyan-300 bg-cyan-500/10 border border-cyan-400/20 px-3 py-1 rounded-full mb-3.5">
                   <Trophy className="w-3.5 h-3.5 text-cyan-400" />
                   <span>{isBangla ? "কেন কেওয়াটখালী উচ্চ বিদ্যালয়?" : "Why Choose Us"}</span>
                 </span>
-                <h2 className="text-2xl sm:text-4xl md:text-5xl font-black font-bangla leading-tight mb-4 text-white">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-black font-bangla leading-tight mb-4 text-white">
                   {isBangla
                     ? "সৃজনশীল শিক্ষা ও শৃঙ্খলাবদ্ধ ব্যক্তিত্বের অনন্য মেলবন্ধন"
                     : "Inspiring Leadership, Moral Integrity & Academic Eminence"}
                 </h2>
-                <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-8 font-light">
+                <p className="text-slate-300 text-xs sm:text-sm leading-relaxed mb-6 font-light">
                   {isBangla
                     ? "আমরা শুধু পাঠ্যপুস্তকীয় জ্ঞানে সীমাবদ্ধ নই; শিক্ষার্থীদের আধুনিক বিজ্ঞানমনস্কতা, রোবটিক্স, খেলাধুলা ও মানবিক মূল্যবোধে বলীয়ান করে তুলতে নিরলসভাবে কাজ করে যাচ্ছি।"
                     : "Beyond textbooks, we cultivate critical thinking, scientific curiosity, debate proficiency, and character building to prepare the leaders of tomorrow."}
                 </p>
 
-                <div className="flex flex-wrap gap-4">
+                <div className="flex flex-wrap gap-3">
                   <Link
                     href="/about"
-                    className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold px-6 py-3.5 rounded-xl text-sm transition-all shadow-lg shadow-blue-600/25 hover:scale-105"
+                    className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm transition-all shadow-md hover:scale-105"
                   >
                     <span>{isBangla ? "আমাদের ইতিহাস ও লক্ষ্য" : "Our Heritage & Mission"}</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                   <Link
                     href="/admission"
-                    className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-3.5 rounded-xl text-sm border border-white/20 backdrop-blur-sm transition-all"
+                    className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-5 py-2.5 rounded-xl text-xs sm:text-sm border border-white/20 backdrop-blur-sm transition-all"
                   >
                     <span>{isBangla ? "ভর্তি তথ্য নির্দেশিকা" : "Admission Guide"}</span>
                   </Link>
@@ -75,7 +75,7 @@ export default function Home() {
               </div>
 
               {/* Checklist Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5">
                 {[
                   {
                     title_bn: "ডিজিটাল পাঠদান পদ্ধতি",
@@ -104,13 +104,13 @@ export default function Home() {
                 ].map((item, i) => (
                   <div
                     key={i}
-                    className="bg-white/5 hover:bg-white/10 backdrop-blur-md p-5 rounded-2xl border border-white/10 transition-colors"
+                    className="bg-white/5 hover:bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/10 transition-colors"
                   >
-                    <CheckCircle2 className="w-5 h-5 text-cyan-400 mb-2.5" />
-                    <h4 className="font-bold text-sm text-white font-bangla">
+                    <CheckCircle2 className="w-4 h-4 text-cyan-400 mb-2" />
+                    <h4 className="font-bold text-xs sm:text-sm text-white font-bangla">
                       {isBangla ? item.title_bn : item.title_en}
                     </h4>
-                    <p className="text-xs text-slate-300 mt-1 font-light">
+                    <p className="text-[11px] text-slate-300 mt-1 font-light leading-snug">
                       {isBangla ? item.desc_bn : item.desc_en}
                     </p>
                   </div>

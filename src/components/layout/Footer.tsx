@@ -38,17 +38,17 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="relative bg-[#09090b] text-zinc-300 pt-16 pb-10 border-t border-zinc-800 overflow-hidden">
+    <footer className="relative bg-[#09090b] text-zinc-300 pt-16 pb-12 border-t border-white/[0.08] overflow-hidden">
       {/* Background Dot Texture */}
-      <div className="absolute inset-0 bg-dot-pattern opacity-40 pointer-events-none" />
+      <div className="absolute inset-0 bg-dot-pattern opacity-30 pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-14 border-b border-zinc-800">
           {/* ── Col 1: Brand ── */}
           <div className="space-y-5">
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-950 text-white flex items-center justify-center shadow-lg shadow-blue-600/20 border border-blue-400/20">
-                <GraduationCap className="w-6 h-6 text-cyan-300" />
+              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-zinc-800 to-zinc-950 text-white flex items-center justify-center shadow-lg border border-white/10">
+                <GraduationCap className="w-6 h-6 text-blue-400" />
               </div>
               <div>
                 <h3 className="font-black text-white text-base tracking-tight font-bangla">{t.schoolName}</h3>
@@ -69,10 +69,10 @@ export default function Footer() {
 
             {/* Social Links */}
             <div className="flex items-center gap-2 pt-1">
-              <a href="#" className="w-9 h-9 rounded-lg bg-zinc-900 hover:bg-blue-600 hover:text-white border border-zinc-800 flex items-center justify-center text-zinc-400 transition-all duration-200">
+              <a href="#" className="w-9 h-9 rounded-lg bg-zinc-900 hover:bg-zinc-800 hover:text-white border border-zinc-800 flex items-center justify-center text-zinc-400 transition-all duration-200">
                 <Facebook className="w-4 h-4" />
               </a>
-              <a href="#" className="w-9 h-9 rounded-lg bg-zinc-900 hover:bg-rose-600 hover:text-white border border-zinc-800 flex items-center justify-center text-zinc-400 transition-all duration-200">
+              <a href="#" className="w-9 h-9 rounded-lg bg-zinc-900 hover:bg-zinc-800 hover:text-white border border-zinc-800 flex items-center justify-center text-zinc-400 transition-all duration-200">
                 <Youtube className="w-4 h-4" />
               </a>
             </div>
@@ -81,7 +81,7 @@ export default function Footer() {
           {/* ── Col 2: Quick Links ── */}
           <div>
             <h4 className="text-white font-bold text-xs uppercase tracking-wider mb-5 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-blue-500" />
+              <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
               {t.footer.quickLinks}
             </h4>
             <ul className="space-y-2.5 text-sm">
@@ -99,7 +99,7 @@ export default function Footer() {
           {/* ── Col 3: Academic Links ── */}
           <div>
             <h4 className="text-white font-bold text-xs uppercase tracking-wider mb-5 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-cyan-400" />
+              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
               {t.footer.academicLinks}
             </h4>
             <ul className="space-y-2.5 text-sm">
@@ -124,7 +124,7 @@ export default function Footer() {
           {/* ── Col 4: Contact ── */}
           <div className="space-y-4">
             <h4 className="text-white font-bold text-xs uppercase tracking-wider mb-5 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-blue-500" />
+              <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
               {t.footer.contactInfo}
             </h4>
 

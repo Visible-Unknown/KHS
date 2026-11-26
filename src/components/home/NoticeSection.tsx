@@ -12,7 +12,8 @@ import {
   Download,
   ArrowRight,
   Search,
-  ArrowUpRight
+  ArrowUpRight,
+  ChevronRight
 } from "lucide-react";
 
 export default function NoticeSection() {
@@ -31,29 +32,30 @@ export default function NoticeSection() {
     <section className="py-20 bg-white dark:bg-[#09090b]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
           <div>
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 px-3 py-1 rounded-md mb-3 border border-blue-200/60 dark:border-blue-900/40">
-              <Bell className="w-3.5 h-3.5" />
-              <span>{isBangla ? "বিজ্ঞপ্তি ও ঘোষণা" : "Updates & Notices"}</span>
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 px-3 py-1 rounded-full border border-blue-200/60 dark:border-blue-900/40 mb-2.5">
+              <Bell className="w-3 h-3" />
+              <span>{isBangla ? "বিজ্ঞপ্তি ও ঘোষণা" : "Official Notice Board"}</span>
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black text-zinc-950 dark:text-white font-bangla tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-black text-zinc-950 dark:text-white font-bangla tracking-tight">
               {t.noticesSec.title}
             </h2>
-            <p className="text-zinc-500 text-sm mt-1">{t.noticesSec.subtitle}</p>
+            <p className="text-zinc-500 text-xs sm:text-sm mt-1 font-normal">{t.noticesSec.subtitle}</p>
           </div>
 
           <Link
             href="/notices"
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-blue-600 dark:text-blue-400 hover:text-blue-500 group"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-zinc-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 group transition-colors"
           >
             <span>{t.noticesSec.viewAll}</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200 text-blue-600" />
           </Link>
         </div>
 
-        {/* Filter & Search Bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8 bg-zinc-50 dark:bg-[#121217] p-2.5 rounded-2xl border border-zinc-200/80 dark:border-zinc-800">
+        {/* Filter & Search Bar (ProjonmoLab Clean Style) */}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 mb-6 bg-[#faf9f6] dark:bg-[#121217] p-2 rounded-2xl border border-black/[0.06] dark:border-white/[0.08]">
+          {/* Category Tabs */}
           <div className="flex items-center gap-1 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0">
             {[
               { id: "all", label: t.noticesSec.tabs.all },
@@ -65,10 +67,10 @@ export default function NoticeSection() {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all duration-200 ${
+                className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all duration-200 ${
                   activeTab === tab.id
                     ? "bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 shadow-sm"
-                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-200/60 dark:hover:bg-zinc-800/60"
+                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-black/[0.03] dark:hover:bg-white/[0.04]"
                 }`}
               >
                 {tab.label}
@@ -76,14 +78,15 @@ export default function NoticeSection() {
             ))}
           </div>
 
-          <div className="relative w-full sm:w-72">
-            <Search className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          {/* Search Input */}
+          <div className="relative w-full sm:w-64">
+            <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder={isBangla ? "বিজ্ঞপ্তি খুঁজুন..." : "Filter notices..."}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 text-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-zinc-900 dark:text-zinc-100"
+              className="w-full pl-8 pr-3 py-1.5 text-xs bg-white dark:bg-zinc-900 border border-black/[0.06] dark:border-white/[0.08] rounded-xl focus:outline-none focus:ring-1 focus:ring-zinc-950 text-zinc-900 dark:text-zinc-100"
             />
           </div>
         </div>
@@ -94,15 +97,15 @@ export default function NoticeSection() {
             filteredNotices.slice(0, 4).map((notice) => (
               <div
                 key={notice.id}
-                className="group bg-white dark:bg-[#121217] p-5 sm:p-6 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all duration-200 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm hover:shadow-md"
+                className="group bg-white dark:bg-[#121217] p-4 sm:p-5 rounded-2xl border border-black/[0.06] dark:border-white/[0.08] hover:border-black/20 dark:hover:border-white/20 transition-all duration-200 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm hover:shadow-md"
               >
                 <div className="flex items-start gap-4">
-                  {/* Date Badge */}
-                  <div className="shrink-0 w-13 h-13 sm:w-14 sm:h-14 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 flex flex-col items-center justify-center text-zinc-900 dark:text-zinc-100">
-                    <span className="text-base sm:text-lg font-black leading-none font-mono">
+                  {/* Studio Date Box */}
+                  <div className="shrink-0 w-13 h-13 sm:w-14 sm:h-14 rounded-xl bg-[#faf9f6] dark:bg-zinc-900 border border-black/[0.06] dark:border-white/[0.08] flex flex-col items-center justify-center text-center">
+                    <span className="text-lg sm:text-xl font-black leading-none font-mono text-zinc-900 dark:text-white">
                       {isBangla ? formatBanglaNumber(notice.date.split("-")[2]) : notice.date.split("-")[2]}
                     </span>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mt-0.5">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 mt-0.5">
                       {isBangla ? "নভেম্বর" : "Nov"}
                     </span>
                   </div>
@@ -110,7 +113,7 @@ export default function NoticeSection() {
                   <div className="space-y-1.5">
                     <div className="flex items-center gap-2 flex-wrap">
                       {notice.isUrgent && (
-                        <span className="px-2 py-0.5 bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 font-bold text-[10px] rounded-md border border-rose-200 dark:border-rose-900">
+                        <span className="px-2 py-0.5 bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 font-bold text-[10px] rounded-md border border-rose-200/80 dark:border-rose-900">
                           {isBangla ? "জরুরি" : "Urgent"}
                         </span>
                       )}
@@ -121,24 +124,25 @@ export default function NoticeSection() {
 
                     <Link
                       href={`/notices/${notice.id}`}
-                      className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors font-bangla block leading-snug"
+                      className="text-sm sm:text-base font-bold text-zinc-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors font-bangla block leading-snug"
                     >
                       {isBangla ? notice.title_bn : notice.title_en}
                     </Link>
 
-                    <p className="text-xs sm:text-sm text-zinc-500 line-clamp-1 font-light">
+                    <p className="text-xs text-zinc-500 dark:text-zinc-400 line-clamp-1 font-normal">
                       {isBangla ? notice.content_bn : notice.content_en}
                     </p>
                   </div>
                 </div>
 
+                {/* Right Action Buttons */}
                 <div className="flex items-center gap-2 self-end md:self-center shrink-0">
                   <Link
                     href={`/notices/${notice.id}`}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 transition-colors"
                   >
-                    <FileText className="w-3.5 h-3.5 text-blue-500" />
-                    <span>{isBangla ? "বিস্তারিত" : "Read Notice"}</span>
+                    <FileText className="w-3 h-3 text-blue-500" />
+                    <span>{isBangla ? "বিস্তারিত" : "Read Details"}</span>
                   </Link>
 
                   <a
@@ -147,17 +151,17 @@ export default function NoticeSection() {
                       e.preventDefault();
                       alert(isBangla ? "পিডিএফ নোটিশ ডাউনলোড শুরু হয়েছে।" : "PDF notice download initiated.");
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-300 transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-zinc-200 dark:border-zinc-700 hover:border-zinc-400 text-zinc-600 dark:text-zinc-300 transition-colors"
                   >
-                    <Download className="w-3.5 h-3.5" />
+                    <Download className="w-3 h-3" />
                     <span className="hidden sm:inline">{t.noticesSec.downloadPdf}</span>
                   </a>
                 </div>
               </div>
             ))
           ) : (
-            <div className="text-center py-16 bg-zinc-50 dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800">
-              <p className="text-zinc-400 text-sm">
+            <div className="text-center py-12 bg-white dark:bg-zinc-900 rounded-2xl border border-black/[0.06] dark:border-white/[0.08]">
+              <p className="text-zinc-400 text-xs">
                 {isBangla ? "কোনো নোটিশ পাওয়া যায়নি।" : "No notices found."}
               </p>
             </div>
