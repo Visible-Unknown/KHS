@@ -11,7 +11,6 @@ export default function LeadershipMessages() {
 
   const leaders = [
     {
-      num: "01",
       designation: t.speeches.chairmanDesignation,
       name: t.speeches.chairmanName,
       photo: "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=300&auto=format&fit=crop",
@@ -23,7 +22,6 @@ export default function LeadershipMessages() {
       bg: "bg-[#f4f5f8] dark:bg-[#121217]",
     },
     {
-      num: "02",
       designation: t.speeches.headmasterDesignation,
       name: t.speeches.headmasterName,
       photo: "https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=300&auto=format&fit=crop",
@@ -56,11 +54,6 @@ export default function LeadershipMessages() {
               key={idx}
               className={`group ${leader.bg} p-6 sm:p-8 rounded-2xl border border-black/[0.06] dark:border-white/[0.08] hover:border-black/20 dark:hover:border-white/20 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between relative overflow-hidden`}
             >
-              {/* Numbered Watermark */}
-              <span className="font-mono font-black text-6xl opacity-[0.06] absolute top-2 right-4 pointer-events-none select-none text-zinc-950 dark:text-white">
-                {leader.num}
-              </span>
-
               <div>
                 {/* Designation */}
                 <div className="flex items-center gap-2 mb-5">

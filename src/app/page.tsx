@@ -20,7 +20,7 @@ export default function Home() {
       {/* 1. Hero Slider */}
       <HeroSlider />
 
-      {/* 2. Quick Access Tiles (with ProjonmoLab-style Watermarks) */}
+      {/* 2. Quick Access Tiles */}
       <QuickAccess />
 
       {/* 3. Leadership Messages (Editorial Magazine Layout) */}
