@@ -207,8 +207,8 @@ export const MOCK_NOTICES: Notice[] = [
 export const MOCK_TEACHERS: Teacher[] = [
   {
     id: "tch-01",
-    name_bn: "এ. কে. এম. রফিকুল ইসলাম",
-    name_en: "A. K. M. Rafiqul Islam",
+    name_bn: "মোঃ শাহজান খান",
+    name_en: "Md. Shahjan Khan",
     designation_bn: "প্রধান শিক্ষক",
     designation_en: "Headmaster",
     subject_bn: "পদার্থবিজ্ঞান ও গণিত",
@@ -331,8 +331,8 @@ export const MOCK_COMMITTEE: CommitteeMember[] = [
   },
   {
     id: "com-02",
-    name_bn: "এ. কে. এম. রফিকুল ইসলাম",
-    name_en: "A. K. M. Rafiqul Islam",
+    name_bn: "মোঃ শাহজান খান",
+    name_en: "Md. Shahjan Khan",
     role_bn: "সদস্য সচিব (পদাধিকারবলে)",
     role_en: "Member Secretary (Ex-Officio)",
     photoUrl: "https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=300&auto=format&fit=crop",
@@ -512,7 +512,7 @@ export const MOCK_MARKSHEETS: Record<string, Marksheet> = {
 };
 
 export const MOCK_ROUTINES: RoutineItem[] = [
-  { id: "r-01", class: "10", section: "A", day: "রবিবার", period: 1, time: "১০:০০ - ১০:৪৫", subject_bn: "পদার্থবিজ্ঞান", subject_en: "Physics", teacher_bn: "এ. কে. এম. রফিকুল ইসলাম", teacher_en: "A. K. M. Rafiqul Islam", room: "কক্ষ ২০৩" },
+  { id: "r-01", class: "10", section: "A", day: "রবিবার", period: 1, time: "১০:০০ - ১০:৪৫", subject_bn: "পদার্থবিজ্ঞান", subject_en: "Physics", teacher_bn: "মোঃ শাহজান খান", teacher_en: "Md. Shahjan Khan", room: "কক্ষ ২০৩" },
   { id: "r-02", class: "10", section: "A", day: "রবিবার", period: 2, time: "১০:৪৫ - ১১:৩০", subject_bn: "উচ্চতর গণিত", subject_en: "Higher Math", teacher_bn: "মোহাম্মদ গোলাম মোস্তফা", teacher_en: "Mohammad Golam Mostafa", room: "কক্ষ ২০৩" },
   { id: "r-03", class: "10", section: "A", day: "রবিবার", period: 3, time: "১১:৩০ - ১২:১৫", subject_bn: "ইংরেজি", subject_en: "English", teacher_bn: "নাসরীন জাহান", teacher_en: "Nasreen Jahan", room: "কক্ষ ২০৩" },
   { id: "r-04", class: "10", section: "A", day: "রবিবার", period: 4, time: "১২:১৫ - ০১:০০", subject_bn: "রসায়ন", subject_en: "Chemistry", teacher_bn: "ড. শফিকুল আলম", teacher_en: "Dr. Shafiqul Alam", room: "ল্যাব ০১" },

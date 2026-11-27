@@ -67,8 +67,8 @@ async function main() {
   // 3. Seed Teachers
   const teachersData = [
     {
-      name_bn: "মোঃ রফিকুল ইসলাম",
-      name_en: "Md. Rafiqul Islam",
+      name_bn: "মোঃ শাহজান খান",
+      name_en: "Md. Shahjan Khan",
       designation_bn: "প্রধান শিক্ষক",
       designation_en: "Headmaster",
       subject_bn: "গণিত",

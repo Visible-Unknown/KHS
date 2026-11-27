@@ -78,7 +78,7 @@ export default function TeacherPortal() {
               শিক্ষক প্রোফাইল
             </h3>
             <div className="space-y-2 text-xs">
-              <p><span className="font-bold text-slate-500">নাম:</span> <span className="font-bold text-slate-900 dark:text-white font-bangla">{user?.name_bn || "এ. কে. এম. রফিকুল ইসলাম"}</span></p>
+              <p><span className="font-bold text-slate-500">নাম:</span> <span className="font-bold text-slate-900 dark:text-white font-bangla">{user?.name_bn || "মোঃ শাহজান খান"}</span></p>
               <p><span className="font-bold text-slate-500">পদবি:</span> <span>প্রধান শিক্ষক (সিনিয়র বিষয় শিক্ষক)</span></p>
               <p><span className="font-bold text-slate-500">বরাদ্দকৃত বিষয়:</span> <span className="font-bold text-blue-700">পদার্থবিজ্ঞান ও গণিত</span></p>
               <p><span className="font-bold text-slate-500">শাখা:</span> <span>দিবা শাখা (১০ম শ্রেণি)</span></p>

@@ -110,7 +110,7 @@ export default function NoticeDetailPage() {
           <div className="pt-12 flex justify-end text-xs text-slate-700 font-bold">
             <div className="text-center">
               <div className="w-36 border-b border-slate-400 mb-1"></div>
-              <p className="text-zinc-950 font-black">এ. কে. এম. রফিকুল ইসলাম</p>
+              <p className="text-zinc-950 font-black">মোঃ শাহজান খান</p>
               <p className="text-slate-500 font-semibold">প্রধান শিক্ষক</p>
               <p className="text-slate-500">কেওয়াটখালী উচ্চ বিদ্যালয়, ময়মনসিংহ</p>
             </div>

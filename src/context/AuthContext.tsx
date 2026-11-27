@@ -56,8 +56,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (role === "teacher") {
       defaultUser = {
         id: "u-tch-01",
-        name_bn: "এ. কে. এম. রফিকুল ইসলাম",
-        name_en: "A. K. M. Rafiqul Islam",
+        name_bn: "মোঃ শাহজান খান",
+        name_en: "Md. Shahjan Khan",
         email: "headmaster@kewatlhalihs.edu.bd",
         role: "teacher",
         assignedSubject: "Physics & Math",
