@@ -1,0 +1,157 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+  CONTENT_EDITOR
+  TEACHER
+  STUDENT
+  GUARDIAN
+}
+
+enum ApplicationStatus {
+  SUBMITTED
+  UNDER_REVIEW
+  APPROVED
+  REJECTED
+}
+
+enum PaymentStatus {
+  PENDING
+  VERIFIED
+  FAILED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  username     String   @unique
+  passwordHash String
+  name         String
+  role         Role     @default(STUDENT)
+  avatarUrl    String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Notice {
+  id         String   @id @default(cuid())
+  title_bn   String
+  title_en   String
+  content_bn String
+  content_en String
+  category   String   @default("general") // academic, admission, urgent, general
+  isUrgent   Boolean  @default(false)
+  pdfUrl     String?
+  date       DateTime @default(now())
+  published  Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Teacher {
+  id               String   @id @default(cuid())
+  name_bn          String
+  name_en          String
+  designation_bn   String
+  designation_en   String
+  subject_bn       String
+  subject_en       String
+  qualification_bn String?
+  qualification_en String?
+  email            String?
+  phone            String?
+  photoUrl         String?
+  order            Int      @default(0)
+  isHeadmaster     Boolean  @default(false)
+  isChairman       Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model Student {
+  id        String   @id @default(cuid())
+  studentId String   @unique
+  roll      String
+  name_bn   String
+  name_en   String
+  class     String
+  section   String
+  session   String   @default("2026")
+  phone     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Result {
+  id          String   @id @default(cuid())
+  examName    String
+  examYear    String
+  class       String
+  section     String?
+  roll        String
+  studentName String
+  gpa         Float
+  grade       String
+  marksheet   Json?
+  isPassed    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model AdmissionApplication {
+  id                String            @id @default(cuid())
+  applicationId     String            @unique
+  applicantName_bn  String
+  applicantName_en  String
+  fatherName        String
+  motherName        String
+  gender            String
+  dob               DateTime
+  religion          String
+  mobile            String
+  email             String?
+  presentAddress    String
+  permanentAddress  String
+  applyingClass     String
+  previousSchool    String?
+  gpa               Float?
+  quota             String?
+  transactionId     String
+  paymentStatus     PaymentStatus     @default(PENDING)
+  applicationStatus ApplicationStatus @default(SUBMITTED)
+  photoUrl          String?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+}
+
+model Facility {
+  id             String   @id @default(cuid())
+  title_bn       String
+  title_en       String
+  description_bn String
+  description_en String
+  imageUrl       String
+  features       String[]
+  order          Int      @default(0)
+  createdAt      DateTime @default(now())
+}
+
+model CommitteeMember {
+  id        String   @id @default(cuid())
+  name_bn   String
+  name_en   String
+  role_bn   String
+  role_en   String
+  term      String
+  photoUrl  String?
+  phone     String?
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+}
